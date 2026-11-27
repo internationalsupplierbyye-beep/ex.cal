@@ -12805,6 +12805,52 @@ if (!document.getElementById('slipUploadSpinnerStyle')) {
       finally { if (origBtn) { origBtn.innerHTML = origText; origBtn.disabled = false; } window.hideUploadingIndicator(); }
   }
 
+  // Smart Match တွင် method စာသားဟောင်းထဲက သိမ်းချိန် balance ကို မပြဘဲ
+  // methodKey -> Bank/QR/PP -> ledger -> Master Account ၏ လက်ရှိ balance/status ကို
+  // popup ဖွင့်ချိန်တိုင်း ပြန်တွက်ရန်။ Firestore/history data ကို မပြင်ပါ။
+  function getSmartMatchMethodDisplay(tx) {
+      const role = String(CURRENT_ROLE || '').toLowerCase();
+      const methodType = String(tx?.methodType || '').toLowerCase();
+      const methodKey = String(tx?.methodKey || '').trim();
+      const storedMethod = cleanHistoryMethodDisplay(tx?.method || 'မပါ');
+      const stripSavedBalance = (value) => String(value || '')
+          .replace(/\s*[·•]\s*[\d,]+(?:\.\d+)?\s*(MMK|THB|VND)\b\s*(?=\)?\s*$)/i, '')
+          .replace(/[\u{1F534}\u{1F7E1}\u{1F7E2}\u{1F7E6}\u{1F7E5}\u{1F7E8}]\s*/gu, '')
+          .trim();
+
+      let record = null;
+      let label = stripSavedBalance(storedMethod) || 'မပါ';
+      if (methodType === 'bank' && methodKey) {
+          record = (FIREBASE_BANKS && FIREBASE_BANKS[methodKey]) || (ACTIVE_BANK_INFO && ACTIVE_BANK_INFO[methodKey]) || null;
+          if (record) label = `Bank (${record.name || methodKey})`;
+      } else if (methodType === 'qr' && methodKey) {
+          record = Array.isArray(FIREBASE_QRS)
+              ? (FIREBASE_QRS.find(item => (typeof item === 'string' ? item : item?.file) === methodKey) || null)
+              : null;
+          const qrName = record && typeof record === 'object' ? (record.name || methodKey.replace(/\.[^.]+$/, '')) : methodKey.replace(/\.[^.]+$/, '');
+          if (record) {
+              // Existing records may contain the old dropdown text (name/owner only after
+              // removing its saved balance). Keep that readable label; never reuse its amount.
+              if (!/^QR\s*\(/i.test(label)) label = `QR (${qrName})`;
+          } else if (/^QR\s*\(/i.test(label)) {
+              label = label.replace(/\s*[·•]\s*[\d,]+(?:\.\d+)?\s*(MMK|THB|VND)\b\s*\)?\s*$/i, ')');
+          }
+      }
+
+      const source = record && record.ledger && FIREBASE_TREASURY[record.ledger]
+          ? FIREBASE_TREASURY[record.ledger]
+          : (record && Object.prototype.hasOwnProperty.call(record, 'balance') ? record : null);
+      const currency = String(source?.currency || record?.currency || 'MMK').toUpperCase();
+      const balance = source && Object.prototype.hasOwnProperty.call(source, 'balance')
+          ? (typeof source.balance === 'string' ? Number(source.balance.replace(/,/g, '')) : Number(source.balance))
+          : NaN;
+      const state = getSelectorFundingStatus(source || record, balance, currency);
+      const stateEmoji = state === 'green' ? '🟢 ' : (state === 'yellow' ? '🟡 ' : (state === 'red' ? '🔴 ' : ''));
+      const exact = role === 'main admin' && !isMainPageAmountsHidden() && Number.isFinite(balance)
+          ? ` · ${formatMmk(balance)} ${currency}` : '';
+      return `${stateEmoji}${label}${exact}`;
+  }
+
   function showSmartMatchModal(aiAmt, aiCurr, fullAiText, imgUrls) {
       document.getElementById('smartMatchAiAmt').textContent = aiAmt.toLocaleString() + ' ' + aiCurr;
       document.getElementById('smartMatchAiDetails').innerHTML = formatSlipFieldsForDisplay(fullAiText);
@@ -12858,7 +12904,7 @@ if (!document.getElementById('slipUploadSpinnerStyle')) {
               let targetAmtStr = smartSlipMode === 'in' ? tx.inAmt : tx.outAmt;
               let btnClass = smartSlipMode === 'in' ? 'bg-green-600 hover:bg-green-700' : 'bg-blue-600 hover:bg-blue-700';
               let btnText = (smartSlipMode === 'in' && tx.status === 'Pending' && !tx.__smartMatchPartial) ? 'အတည်ပြုမည်' : 'စလစ်တွဲမည်';
-              let inMethod = tx.method || "မပါ";
+              let inMethod = getSmartMatchMethodDisplay(tx);
 
               // 🌟 Invoice ထုတ်ခဲ့သော ရက်စွဲ/အချိန် (History Table ကနေ format တူအောင်)
               let dateStr = '-';
