@@ -4803,6 +4803,43 @@ window.autoCancelOldPendingLots = async function(dataArray) {
       if (typeof QRious !== 'function') throw new Error('QRious library မတင်ရသေးပါ။');
       return new QRious({ value: payload, size: 420, level: 'H', background: '#ffffff', foreground: '#000000' }).toDataURL('image/png');
   }
+  // PP QR သာလျှင် အလယ်တွင် အလုပ် Logo သေးသေးထည့်မည်။
+  // QR error-correction level H နှင့် အဖြူရောင် quiet panel ကြောင့် Scan ဖတ်နိုင်မှုကို ထိန်းထားသည်။
+  async function addPromptPayLogoToQrDataUrl(qrDataUrl) {
+      if (!qrDataUrl || typeof document === 'undefined') return qrDataUrl;
+      try {
+          const canvas = document.createElement('canvas');
+          const qrImage = new Image();
+          const logoImage = new Image();
+          logoImage.crossOrigin = 'anonymous';
+          qrImage.src = qrDataUrl;
+          logoImage.src = 'assets/logo/main_logo.png';
+          await Promise.all([
+              new Promise((resolve, reject) => { qrImage.onload = resolve; qrImage.onerror = reject; }),
+              new Promise((resolve, reject) => { logoImage.onload = resolve; logoImage.onerror = reject; })
+          ]);
+          const size = qrImage.naturalWidth || 420;
+          canvas.width = size; canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(qrImage, 0, 0, size, size);
+          const logoSize = Math.round(size * 0.15);
+          const panelSize = Math.round(logoSize * 1.28);
+          const x = Math.round((size - panelSize) / 2);
+          const y = Math.round((size - panelSize) / 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, panelSize, panelSize, Math.round(panelSize * 0.18));
+          else ctx.rect(x, y, panelSize, panelSize);
+          ctx.fill();
+          const lx = Math.round((size - logoSize) / 2);
+          const ly = Math.round((size - logoSize) / 2);
+          ctx.drawImage(logoImage, lx, ly, logoSize, logoSize);
+          return canvas.toDataURL('image/png');
+      } catch (e) {
+          console.warn('PromptPay logo overlay skipped:', e);
+          return qrDataUrl;
+      }
+  }
   window.generatePromptPayPayload = generatePromptPayPayload;
 
   // 🌟 PP ရွေးချယ်လျှင် Receipt Noti ကို အလိုအလျောက်ထည့်မည်။
@@ -4819,7 +4856,7 @@ window.autoCancelOldPendingLots = async function(dataArray) {
   async function refreshQrPreview(skipRadioUpdate = false) {
     updateSelectorBalanceStatus('qr');
     clearTimeout(qrDebounceTimer);
-    qrDebounceTimer = setTimeout(() => {
+    qrDebounceTimer = setTimeout(async () => {
         const qrSelect = document.getElementById('qrSelect');
         if(!qrSelect || qrSelect.options.length === 0 || qrSelect.selectedIndex === -1 || !qrSelect.value) {
            document.getElementById('qrPreviewSolo').src = ''; 
@@ -4865,7 +4902,7 @@ window.autoCancelOldPendingLots = async function(dataArray) {
     const promptPayId = file.slice(3).trim();
     let amt = parseFloat(document.getElementById('thbIn')?.value.replace(/,/g,'')) || 0;
     if(amt <= 0) amt = parseFloat(document.getElementById('thbOut')?.value.replace(/,/g,'')) || 0;
-    try { imgUrl = generatePromptPayQrDataUrl(promptPayId, amt); }
+    try { imgUrl = await addPromptPayLogoToQrDataUrl(generatePromptPayQrDataUrl(promptPayId, amt)); }
     catch (e) { console.warn('PromptPay local QR generation failed:', e); imgUrl = ''; }
 } else if (file.startsWith('TM:')) {
     // ပမာဏကို thbIn သို့မဟုတ် thbOut မှ ဖမ်းယူခြင်း
@@ -9497,7 +9534,7 @@ function openAdmin() {
                       let finalImgUrl = '';
                       if (file.startsWith('PP:')) {
                           const promptPayId = file.slice(3).trim();
-                          try { finalImgUrl = generatePromptPayQrDataUrl(promptPayId, amt); }
+                          try { finalImgUrl = await addPromptPayLogoToQrDataUrl(generatePromptPayQrDataUrl(promptPayId, amt)); }
                           catch (e) { console.warn('PromptPay reprint QR generation failed:', e); finalImgUrl = ''; }
                       } else if (file.startsWith('TM:')) {
                           let tmLink = (amt > 0) ? window.generateTrueMoneyLink(amt) : "https://tmn.app.link/fcRfbMKlS3b";
