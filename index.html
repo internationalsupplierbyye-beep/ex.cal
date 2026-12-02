@@ -498,10 +498,6 @@
       align-items:center;
       gap:4px;
       margin-top:5px;
-      flex-wrap:wrap;
-      width:224px;
-      max-width:224px;
-      overflow:visible;
     }
     #adminHistoryList .history-fee-badge {
       display:inline-block;
@@ -512,7 +508,6 @@
       font-weight:800;
       color:#047857;
       white-space:nowrap;
-      flex:0 0 auto;
     }
     #adminHistoryList .history-amount-actions button {
       width:27px;
@@ -992,32 +987,6 @@
         <button onclick="document.getElementById('quickCusModal').style.display='flex'" class="btn bg-purple-600 hover:bg-purple-700 !py-1 !px-3 text-xs whitespace-nowrap" data-i18n="btn_quick_add">➕ အမြန်ထည့်မည်</button>
       </div>
     </div>
-
-    <details id="receiptFeeDetails" class="mb-3 card border-amber-200 bg-amber-50/70">
-      <summary class="cursor-pointer select-none px-3 py-2 text-sm font-black text-amber-800">ဝန်ဆောင်ခ (Manual Fee) <span class="text-[11px] font-bold text-amber-700">— လိုအပ်မှ ဖွင့်ရန်</span></summary>
-      <div class="px-3 pb-3">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <p class="text-[11px] text-amber-700">မထည့်လျှင် Fee မပါဘဲ မူရင်းပမာဏအတိုင်းထားမည်။</p>
-          <label class="flex items-center gap-2 text-xs font-black text-amber-900 whitespace-nowrap">
-            <input type="checkbox" id="receiptFeeEnabled" class="h-4 w-4 accent-amber-600" onchange="updateManualReceiptFeePreview(); refreshQrPreview(false)">
-            ထည့်မည်
-          </label>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div>
-            <label class="text-xs font-bold text-slate-600">Fee ပမာဏ</label>
-            <input id="receiptFeeAmount" class="admin-input-box amount-input-auto text-sm w-full" type="text" inputmode="decimal" placeholder="မထည့်ပါက 0" disabled oninput="updateManualReceiptFeePreview(); refreshQrPreview(false)">
-          </div>
-          <div>
-            <label class="text-xs font-bold text-slate-600">Fee Currency</label>
-            <select id="receiptFeeCurrency" class="admin-input-box text-sm w-full" disabled onchange="updateManualReceiptFeePreview(); refreshQrPreview(false)">
-              <option value="THB">THB — ဘတ်ငွေ</option><option value="MMK">MMK — ကျပ်ငွေ</option><option value="VND">VND — ဒေါင်ငွေ</option>
-            </select>
-          </div>
-        </div>
-        <div id="receiptFeeSummary" class="mt-2 rounded-lg border border-amber-200 bg-white/80 px-3 py-2 text-xs font-black text-slate-700" aria-live="polite">Fee မထည့်ထားပါ။</div>
-      </div>
-    </details>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start mt-3">
       <div class="card p-3">
@@ -2116,19 +2085,10 @@
                  <select id="transferFromAcc" class="admin-input-box text-sm flex-1 !mb-0"><option value="">မှ (From)</option></select>
                  <select id="transferToAcc" class="admin-input-box text-sm flex-1 !mb-0"><option value="">သို့ (To)</option></select>
              </div>
-             <div class="flex flex-col sm:flex-row gap-2">
+             <div class="flex gap-2">
                  <input type="text" inputmode="decimal" id="transferAmt" class="admin-input-box amount-input-auto text-sm flex-1 !mb-0" placeholder="ရွှေ့မည့် ပမာဏ">
-                 <input type="text" inputmode="decimal" id="transferFeeAmt" class="admin-input-box amount-input-auto text-sm sm:w-32 !mb-0" placeholder="Fee (မထည့်လည်းရပါသည်)">
                  <button onclick="processInternalTransfer()" class="btn bg-indigo-600 hover:bg-indigo-700 text-sm whitespace-nowrap">လွှဲမည်</button>
              </div>
-             <p class="text-[11px] text-indigo-700 mt-2">Fee ထည့်ထားပါက From Account မှ အလိုအလျောက်နှုတ်ပြီး Expenses ထဲတွင် Internal Transfer Fee အဖြစ် မှတ်တမ်းတင်ပေးမည်။</p>
-          </div>
-          <div id="internalTransferNoticeModal" style="display:none" class="fixed inset-0 bg-black/60 z-[98] items-center justify-center p-4">
-            <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm p-5 border-t-4 border-indigo-600">
-              <h3 id="internalTransferNoticeTitle" class="font-black text-indigo-700 text-lg mb-3">ငွေရွှေ့ခြင်း အကြောင်းကြားချက်</h3>
-              <p id="internalTransferNoticeMessage" class="text-sm text-gray-700 whitespace-pre-line mb-4"></p>
-              <button type="button" onclick="window.closeInternalTransferNotice()" class="btn bg-indigo-600 hover:bg-indigo-700 w-full">ပိတ်မည်</button>
-            </div>
           </div>
       </div>
       <div id="treasuryAccountsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -2171,23 +2131,6 @@
       </div>
     </div>
     <!-- 💸 Expense Tab UI ပြီးဆုံးပါပြီ -->
-<!-- Transaction Delete Approval Modal -->
-<div id="deleteTxConfirmModal" style="display:none" class="fixed inset-0 bg-black/70 z-[97] items-center justify-center p-4">
-  <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm p-5 border-t-4 border-red-600">
-    <div class="flex items-center justify-between mb-3">
-      <h3 class="font-black text-red-700 text-lg">⚠️ မှတ်တမ်းဖျက်ရန် အတည်ပြုမည်</h3>
-      <button type="button" onclick="window.closeDeleteTxConfirm()" class="text-gray-400 hover:text-red-600 text-xl">✕</button>
-    </div>
-    <p class="text-sm text-gray-700 mb-2">Invoice ID: <strong id="deleteTxConfirmId"></strong></p>
-    <p class="text-sm text-gray-700 mb-3">Status: <strong id="deleteTxConfirmStatus"></strong></p>
-    <p class="text-xs bg-red-50 border border-red-200 text-red-700 rounded-lg p-3 mb-4">ဤမှတ်တမ်းကို ဖျက်ပါက မှတ်တမ်းနှင့် ချိတ်ထားသော လက်ကျန်ငွေ/Transaction Fee ဆိုင်ရာ ပြောင်းလဲမှုများကို ပြန်ပြင်ပြီး ဖျက်သွားမည်ဖြစ်ပါသည်။ ပြန်ပြင်၍ မရနိုင်ပါ။</p>
-    <div class="flex gap-2">
-      <button type="button" onclick="window.closeDeleteTxConfirm()" class="btn2 w-1/2">မလုပ်တော့ပါ</button>
-      <button type="button" onclick="window.approveDeleteTxRecord()" class="btn bg-red-600 hover:bg-red-700 w-1/2">ဖျက်မည်</button>
-    </div>
-  </div>
-</div>
-
 <!-- Transaction Fee Modal -->
 <div id="txFeeModal" style="display:none" class="fixed inset-0 bg-black/70 z-[95] items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
@@ -2197,7 +2140,7 @@
     <div class="grid grid-cols-2 gap-2 mb-2"><div><label class="text-xs font-bold text-gray-600">Fee Mode</label><select id="txFeeMode" onchange="window.toggleTxFeeSide()" class="admin-input-box text-sm"><option value="deduct">Amount ထဲမှဖြတ်</option><option value="add_on_top">Customer ထံမှ အပိုကောက်</option><option value="business_paid" selected>ကိုယ်တိုင်ခံ (အမြတ်ထဲမှပေး)</option></select></div><div id="txFeeSideWrap"><label class="text-xs font-bold text-gray-600">Fee Side</label><select id="txFeeSide" onchange="window.toggleTxFeeSide()" class="admin-input-box text-sm"><option value="in">ပေးငွေဘက် / အဝင်</option><option value="out">ရငွေဘက် / အထွက်</option></select></div></div>
     <div class="mb-2"><label class="text-xs font-bold text-gray-600">Fee အမျိုးအစား</label><input id="txFeeType" class="admin-input-box text-sm" placeholder="ဥပမာ - QR Fee / Bank Transfer Fee"><div id="txFeeTypeSuggestions" class="flex flex-wrap gap-1 mt-1"></div></div>
     <div class="mb-3"><label class="text-xs font-bold text-gray-600">Fee ဖြတ်မည့် Wallet / Bank</label><select id="txFeeLedger" class="admin-input-box text-sm"><option value="">မရွေးထားပါ</option></select></div>
-    <p class="text-[11px] text-slate-500 bg-slate-50 border rounded-lg p-2 mb-3">THB ➔ MMK တွင် in = Customer ပေးသော THB၊ out = Customer ရသော MMK ဖြစ်သည်။ out Fee ကို THB အဖြစ် တိုက်ရိုက်မဖြတ်ဘဲ MMK သို့ ပြောင်းပြီး outbound MMK ကို ညှိမည်။ ကိုယ်တိုင်ခံ = Business expense သာ၊ Customer အပိုကောက် = in တိုး သို့မဟုတ် out လျှော့၊ Amount ထဲမှဖြတ် = ရွေးထားသော side ကို လျှော့ပါမည်။</p>
+    <p class="text-[11px] text-slate-500 bg-slate-50 border rounded-lg p-2 mb-3">မူရင်း in/out amount ကို မပြောင်းပါ။ Fee ကို သီးခြား Expense အဖြစ် သိမ်းပြီး Net Profit မှ တစ်ကြိမ်သာ နုတ်ပါမည်။</p>
     <div class="flex gap-2"><button onclick="window.closeTxFeeModal()" class="btn2 w-1/3">မလုပ်တော့ပါ</button><button onclick="window.removeTxFee()" class="btn bg-red-600 hover:bg-red-700 w-1/3">Fee ဖျက်မည်</button><button onclick="window.saveTxFee()" class="btn bg-emerald-600 hover:bg-emerald-700 w-1/3">သိမ်းမည်</button></div>
   </div>
 </div>
@@ -2438,8 +2381,6 @@ let AUTO_CANCEL_DAYS = 3;    // Auto Cancel ဖြစ်ရန် Default (၃ �
 let calcLock = false;
   let allLoadedHistory = [];
   let historyRealtimeUnsub = null;
-  // Delete ပြီးသား History ID ကို stale realtime/cache response က ပြန်မထည့်နိုင်ရန် session-local tombstone။
-  const locallyDeletedHistoryIds = new Set();
   let adminRealtimeUnsub = null;
   
   // 🌟 Database Pagination States
@@ -3225,18 +3166,6 @@ window.showToast = function(message, icon = "✅") {
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
-  // Pair-specific inventory rules used by dashboard and daily FIFO:
-  // THB-MMK: THB ➔ MMK buys MMK inventory at a THB/MMK cost; MMK ➔ THB sells it.
-  // VND-MMK: MMK ➔ VND buys VND inventory at an MMK/VND cost; VND ➔ MMK sells it.
-  function getPairFifoSpec(type) {
-      const t = String(type || '').trim();
-      if (t === 'THB ➔ MMK') return { key: 'THB', buy: true, qty: 'out', rate: 'in', inventoryCurrency: 'MMK', profitCurrency: 'THB' };
-      if (t === 'MMK ➔ THB') return { key: 'THB', buy: false, qty: 'in', rate: 'out', inventoryCurrency: 'MMK', profitCurrency: 'THB' };
-      if (t === 'MMK ➔ VND') return { key: 'VND', buy: true, qty: 'out', rate: 'in', inventoryCurrency: 'VND', profitCurrency: 'MMK' };
-      if (t === 'VND ➔ MMK') return { key: 'VND', buy: false, qty: 'in', rate: 'out', inventoryCurrency: 'VND', profitCurrency: 'MMK' };
-      return null;
-  }
-
   function updateDashboard(dataArray) {
       const tz = ADMIN_TIMEZONE || 'Asia/Bangkok';
       const filterSelect = document.getElementById('dashFilterSelect');
@@ -3279,9 +3208,7 @@ window.showToast = function(message, icon = "✅") {
       let vndLongs = [], vndShorts = [];
       let periodProfitThb = 0, periodProfitVnd = 0;
       let periodProfitThbInBaht = 0;
-      let periodFeeMmk = 0;
-      let periodCustomerFeeMmk = 0;
-      let periodCustomerFeeThb = 0;
+      let periodFeeMmk = 0; 
       const profitDetailMap = new Map();
 
       let sortedTxs = [...dataArray].sort((a, b) => {
@@ -3324,39 +3251,42 @@ window.showToast = function(message, icon = "✅") {
               if (!profitDetailMap.has(detailKey)) {
                   profitDetailMap.set(detailKey, {
                       id: detailKey, sourceTx: tx, successAt: detailDate, type: txType,
-                      inAmt: tx.inAmt || '', outAmt: tx.outAmt || '', feeMmk: 0, feeRevenueMmk: 0,
-                      grossProfit: 0, profitCurrency: getPairFifoSpec(txType)?.profitCurrency || 'MMK', feeRevenueProfit: 0, expenseProfit: 0, netProfit: 0, lotMatches: []
+                      inAmt: tx.inAmt || '', outAmt: tx.outAmt || '', feeMmk: 0,
+                      grossProfit: 0, lotMatches: []
                   });
               }
               return profitDetailMap.get(detailKey);
           };
 
           let inNum = getCleanNum(tx.inAmt);
-          let dashboardInNum = getCleanNum(tx.payableInAmt || tx.inAmt);
           let outNum = getCleanNum(tx.outAmt);
 
           if (includeThisRecord) {
-              if (txType === 'THB ➔ MMK') { thbIn += dashboardInNum; mmkOut += outNum; }
-              else if (txType === 'MMK ➔ THB') { mmkIn += dashboardInNum; thbOut += outNum; }
-              else if (txType === 'VND ➔ MMK') { vndIn += dashboardInNum; mmkOut += outNum; }
-              else if (txType === 'MMK ➔ VND') { mmkIn += dashboardInNum; vndOut += outNum; }
-              periodCustomerFeeMmk += manualCustomerFeeMmk(tx) + transactionCustomerFeeMmk(tx);
-              periodCustomerFeeThb += manualCustomerFeeThb(tx) + transactionCustomerFeeThb(tx);
+              if (txType === 'THB ➔ MMK') { thbIn += inNum; mmkOut += outNum; }
+              else if (txType === 'MMK ➔ THB') { mmkIn += inNum; thbOut += outNum; }
+              else if (txType === 'VND ➔ MMK') { vndIn += inNum; mmkOut += outNum; }
+              else if (txType === 'MMK ➔ VND') { mmkIn += inNum; vndOut += outNum; }
           }
 
           if (includeThisRecord && tx.fee && Number(tx.fee.amount) > 0) {
               const feeMmk = feeRateToMmk(tx, tx.fee.currency);
-              // Customer-paid add-on may be revenue, but the linked Bank/QR fee is still an expense.
-              periodFeeMmk += feeMmk;
+              periodFeeMmk += tx.fee.mode === 'add_on_top' ? 0 : feeMmk;
           }
           let currency = txType.includes('THB') ? 'THB' : (txType.includes('VND') ? 'VND' : '');
           if(!currency) return;
-          let isBuy = false, isSell = false, fAmt = 0, mAmt = 0, rate = 0;
+
+          let isBuy = false; 
+          let isSell = false; 
+          let fAmt = 0, mAmt = 0, rate = 0;
+
           if (txType === 'THB ➔ MMK' || txType === 'VND ➔ MMK') { isBuy = true; fAmt = inNum; mAmt = outNum; }
           if (txType === 'MMK ➔ THB' || txType === 'MMK ➔ VND') { isSell = true; fAmt = outNum; mAmt = inNum; }
+
           if(fAmt <= 0 || mAmt <= 0) return;
+          
           rate = mAmt / fAmt;
           let qtyToProcess = fAmt;
+
           let targetLongs = currency === 'THB' ? thbLongs : vndLongs;
           let targetShorts = currency === 'THB' ? thbShorts : vndShorts;
 
@@ -3365,14 +3295,13 @@ window.showToast = function(message, icon = "✅") {
                   let s = targetShorts[0];
                   let matchQty = Math.min(qtyToProcess, s.qty);
                   
-                  let profit = (s.rate - rate) * matchQty;
-                  const nativeProfit = 0;
-                  if (includeThisRecord && !isBuy) {
+                  let profit = (s.rate - rate) * matchQty; 
+                  if (includeThisRecord) {
                       const detail = ensureProfitDetail();
-                      if (detail) { detail.grossProfit += nativeProfit; detail.lotMatches.push({ qty: matchQty, rate: s.rate, profit: nativeProfit, currency, direction: 'buy' }); }
+                      if (detail) { detail.grossProfit += profit; detail.lotMatches.push({ qty: matchQty, rate: s.rate, profit, currency, direction: 'buy' }); }
                       if (currency === 'THB') {
-                          periodProfitThb += nativeProfit;
-                          periodProfitThbInBaht += nativeProfit;
+                          periodProfitThb += profit;
+                          periodProfitThbInBaht += (profit / rate);
                       }
                       else periodProfitVnd += profit;
                   }
@@ -3384,19 +3313,18 @@ window.showToast = function(message, icon = "✅") {
               if (qtyToProcess > 0) {
                   targetLongs.push({ qty: qtyToProcess, rate: rate, date: tx.timestamp });
               }
-          } else {
+          } else if (isSell) { 
               while (qtyToProcess > 0 && targetLongs.length > 0) {
                   let l = targetLongs[0];
                   let matchQty = Math.min(qtyToProcess, l.qty);
                   
                   let profit = (rate - l.rate) * matchQty;
-                  const nativeProfit = 0;
-                  if (includeThisRecord && !isBuy) {
+                  if (includeThisRecord) {
                       const detail = ensureProfitDetail();
-                      if (detail) { detail.grossProfit += nativeProfit; detail.lotMatches.push({ qty: matchQty, rate: l.rate, profit: nativeProfit, currency, direction: 'sell' }); }
+                      if (detail) { detail.grossProfit += profit; detail.lotMatches.push({ qty: matchQty, rate: l.rate, profit, currency, direction: 'sell' }); }
                       if (currency === 'THB') {
-                          periodProfitThb += nativeProfit;
-                          periodProfitThbInBaht += nativeProfit;
+                          periodProfitThb += profit;
+                          periodProfitThbInBaht += (profit / rate); 
                       }
                       else periodProfitVnd += profit;
                   }
@@ -3405,17 +3333,16 @@ window.showToast = function(message, icon = "✅") {
                   l.qty -= matchQty;
                   if (l.qty <= 0) targetLongs.shift(); 
               }
-              if (qtyToProcess > 0) targetShorts.push({ qty: qtyToProcess, rate: rate, date: tx.timestamp });
+              if (qtyToProcess > 0) {
+                  targetShorts.push({ qty: qtyToProcess, rate: rate, date: tx.timestamp });
+              }
           }
       });
 
       profitDetailMap.forEach(detail => {
           const sourceTx = detail.sourceTx || dataArray.find(tx => String(tx.id || '') === detail.id);
           if (sourceTx?.fee && Number(sourceTx.fee.amount) > 0) detail.feeMmk = feeRateToMmk(sourceTx, sourceTx.fee.currency);
-          detail.feeRevenueMmk = manualCustomerFeeMmk(sourceTx) + transactionCustomerFeeMmk(sourceTx);
-          detail.feeRevenueProfit = customerFeeInProfitCurrency(sourceTx);
-          detail.expenseProfit = transactionFeeInProfitCurrency(sourceTx);
-          detail.netProfit = detail.grossProfit + detail.feeRevenueProfit - detail.expenseProfit;
+          detail.netProfit = detail.grossProfit - (sourceTx?.fee?.mode === 'add_on_top' ? 0 : detail.feeMmk);
       });
       LAST_PROFIT_DETAILS = Array.from(profitDetailMap.values()).filter(detail => detail.lotMatches.length > 0);
 
@@ -3441,7 +3368,7 @@ window.showToast = function(message, icon = "✅") {
           vndNetEl.textContent = (vndNet > 0 ? "+" : "") + vndNet.toLocaleString() + " VND";
           vndNetEl.className = vndNet >= 0 ? "font-black text-green-600" : "font-black text-red-600";
 
-          document.getElementById('est_profit_thb').textContent = (periodProfitThb >= 0 ? "+ " : "") + periodProfitThb.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " THB";
+          document.getElementById('est_profit_thb').textContent = (periodProfitThb >= 0 ? "+ " : "") + formatMmk(periodProfitThb) + " MMK";
           document.getElementById('est_profit_thb').className = periodProfitThb >= 0 ? "text-lg text-green-600 font-black" : "text-lg text-red-600 font-black";
 
           if (!document.getElementById('est_profit_thb_baht')) {
@@ -3455,11 +3382,12 @@ window.showToast = function(message, icon = "✅") {
           document.getElementById('est_profit_vnd').textContent = (periodProfitVnd >= 0 ? "+ " : "") + formatMmk(periodProfitVnd) + " MMK";
           document.getElementById('est_profit_vnd').className = periodProfitVnd >= 0 ? "text-lg text-green-600 font-black" : "text-lg text-red-600 font-black";
 
-          const mmkPerThbReport = Number(window.GLOBAL_EST_RATE_THB) || 35;
-          const grossProfitThb = periodProfitThb + (mmkPerThbReport > 0 ? periodProfitVnd / mmkPerThbReport : 0);
+          let grossProfit = periodProfitThb + periodProfitVnd;
+          let totalProfit = grossProfit - periodFeeMmk;
+          // Net THB ကို Gross Realized THB ထဲက Fee ၏ THB တန်ဖိုးပါ နုတ်ပြီးမှ ပြမည်။
+          // အရင်က Gross THB ကိုပဲ ပြနေသောကြောင့် MMK Net နှင့် THB တန်ဖိုး မကိုက်ညီခဲ့သည်။
           const feeThbEquivalent = feeMmkToThb(periodFeeMmk);
-          const netProfitThbInBaht = grossProfitThb + periodCustomerFeeThb - feeThbEquivalent;
-          const totalProfit = netProfitThbInBaht;
+          const netProfitThbInBaht = periodProfitThbInBaht - feeThbEquivalent;
           const totalProfitEl = document.getElementById('dash_total_profit');
           // Total MMK ကို stale/default rate (ဥပမာ 35) နဲ့ မစားတော့ပါ။
           // THB-only ဖြစ်လျှင် FIFO က တကယ်သဘောတူထားသော Realized THB ကိုပဲ ပြမည်။
@@ -3467,15 +3395,15 @@ window.showToast = function(message, icon = "✅") {
           const thbEquivalentHtml = Math.abs(periodProfitVnd) < 0.000001
               ? `<span class="block text-sm text-blue-600">≈ ${netProfitThbInBaht.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2})} THB</span>`
               : `<span class="block text-[10px] text-blue-600">THB Net: ${netProfitThbInBaht.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2})} THB · VND: ${formatMmk(periodProfitVnd)} MMK</span>`;
-          totalProfitEl.innerHTML = `${totalProfit >= 0 ? '+ ' : ''}${totalProfit.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} THB<span class="block text-[10px] text-slate-500">Gross THB ${periodProfitThb.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} + VND/MMK equivalent ${formatMmk(periodProfitVnd)} MMK · Customer Fees +${periodCustomerFeeThb.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} THB · Expenses -${feeThbEquivalent.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} THB</span>`;
+          totalProfitEl.innerHTML = `${totalProfit >= 0 ? '+ ' : ''}${formatMmk(totalProfit)} MMK ${thbEquivalentHtml}<span class="block text-[10px] text-slate-500">Gross ${formatMmk(grossProfit)} MMK · Fees -${formatMmk(periodFeeMmk)} MMK</span>`;
           totalProfitEl.className = totalProfit >= 0 ? "font-black text-green-700 text-xl" : "font-black text-red-700 text-xl";
           const feeNote = document.getElementById('dash_fee_summary');
-          if (feeNote) feeNote.textContent = `Customer Fees: +${formatMmk(periodCustomerFeeMmk)} MMK · Expenses: -${formatMmk(periodFeeMmk)} MMK`;
+          if (feeNote) feeNote.textContent = `Fees: -${formatMmk(periodFeeMmk)} MMK ≈ -${feeMmkToThb(periodFeeMmk).toLocaleString('en-US',{maximumFractionDigits:2})} THB`;
 
           const formatCustomRate = (rate, curr) => {
               if (!rate || rate === 0) return '0';
               if (curr === 'THB') {
-                  let r = 100000 / rate;
+                  let r = 100000 / rate; 
                   return '၁သိန်း = ' + r.toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:2}) + ' ဘတ်(ထိုင်း)';
               } else if (curr === 'VND') {
                   let r = 1 / rate; 
@@ -3496,7 +3424,7 @@ window.showToast = function(message, icon = "✅") {
               activeArray.forEach(lot => { totalQty += lot.qty; totalMmk += (lot.qty * lot.rate); });
               let avgRate = totalQty > 0 ? (totalMmk / totalQty) : 0;
               
-              if (curr === 'THB') window.GLOBAL_EST_RATE_THB = avgRate; // Global rate သည် MMK per THB ဖြစ်သည်
+              if (curr === 'THB') window.GLOBAL_EST_RATE_THB = avgRate; // 🌟 THB Est Rate ကို လက်ကျန်ငွေ တွက်ရန် မှတ်ထားမည်
 
               // 🌟 Daily Report ထဲက "လက်ကျန်ငွေ" သီးသန့် Section အတွက် Active Lot ရလဒ်ကို Global မှာ သိမ်းထားမည်
               window.GLOBAL_ACTIVE_LOTS = window.GLOBAL_ACTIVE_LOTS || {};
@@ -3508,13 +3436,9 @@ window.showToast = function(message, icon = "✅") {
               let estStr = '';
               if(avgRate > 0) {
                   if (curr === 'THB') {
-                      estStr = `Est Cost: ၁သိန်း MMK = ${(100000 / avgRate).toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:2})} ဘတ်(ထိုင်း)`;
+                      estStr = `Est Rate: ၁သိန်း = ${(100000 / avgRate).toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:2})} ဘတ်(ထိုင်း)`;
                   } else if (curr === 'VND') {
-                      const vndCostMmk = totalMmk;
-                      const mmkPerThb = Number(window.GLOBAL_EST_RATE_THB) || 0;
-                      const vndCostThb = mmkPerThb > 0 ? (vndCostMmk / mmkPerThb) : 0;
-                      const thbText = vndCostThb > 0 ? ` · Est Cost ≈ ${vndCostThb.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})} THB` : '';
-                      estStr = `Est Rate: ၁ကျပ် = ${(1 / avgRate).toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:4})} ဒေါင် · ${vndCostMmk.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2})} MMK${thbText}`;
+                      estStr = `Est Rate: ၁ကျပ် = ${(1 / avgRate).toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:4})} ဒေါင်`;
                   }
               }
               
@@ -3575,12 +3499,10 @@ window.showToast = function(message, icon = "✅") {
       let periodProfitThb = 0, periodProfitVnd = 0;
       let periodProfitThbInBaht = 0;
       let periodFeeMmk = 0;
-      let periodCustomerFeeMmk = 0;
-      let periodCustomerFeeThb = 0;
 
       const sortedTxs = (Array.isArray(dataArray) ? dataArray : []).slice().sort((a, b) => {
-          const tA = (a.successAt || a.timestamp) ? new Date(a.successAt || a.timestamp).getTime() : 0;
-          const tB = (b.successAt || b.timestamp) ? new Date(b.successAt || b.timestamp).getTime() : 0;
+          const tA = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+          const tB = b.timestamp ? new Date(b.timestamp).getTime() : 0;
           return tA - tB;
       });
 
@@ -3588,7 +3510,7 @@ window.showToast = function(message, icon = "✅") {
           if (!tx || tx.status !== 'Success') return;
 
           const txType = tx.type || '';
-          const txTime = tx.successAt || tx.timestamp || new Date().toISOString();
+          const txTime = tx.timestamp || new Date().toISOString();
           let recDateObj;
           try {
               recDateObj = new Date(new Date(txTime).toLocaleString('en-US', { timeZone: tz }));
@@ -3599,25 +3521,23 @@ window.showToast = function(message, icon = "✅") {
 
           const recDateStr = toYYYYMMDD(recDateObj);
           const includeThisRecord = recDateStr === todayTzStr;
-          if (includeThisRecord) {
-              periodCustomerFeeMmk += manualCustomerFeeMmk(tx) + transactionCustomerFeeMmk(tx);
-              const feeProfit = customerFeeInProfitCurrency(tx);
-              periodCustomerFeeThb += getProfitCurrencyForTx(tx) === 'THB' ? feeProfit : (getMmkPerThbForTx(tx) > 0 ? feeProfit / getMmkPerThbForTx(tx) : 0);
-          }
           if (includeThisRecord && tx.fee && Number(tx.fee.amount) > 0) {
               const feeMmk = feeRateToMmk(tx, tx.fee.currency);
-              periodFeeMmk += feeMmk;
+              periodFeeMmk += tx.fee.mode === 'add_on_top' ? 0 : feeMmk;
           }
           const inNum = getCleanNum(tx.inAmt);
           const outNum = getCleanNum(tx.outAmt);
           const currency = txType.includes('THB') ? 'THB' : (txType.includes('VND') ? 'VND' : '');
           if (!currency) return;
+
           const isBuy = txType === 'THB ➔ MMK' || txType === 'VND ➔ MMK';
           const isSell = txType === 'MMK ➔ THB' || txType === 'MMK ➔ VND';
           if (!isBuy && !isSell) return;
+
           const fAmt = isBuy ? inNum : outNum;
           const mAmt = isBuy ? outNum : inNum;
           if (fAmt <= 0 || mAmt <= 0) return;
+
           const rate = mAmt / fAmt;
           let qtyToProcess = fAmt;
           const targetLongs = currency === 'THB' ? thbLongs : vndLongs;
@@ -3628,10 +3548,10 @@ window.showToast = function(message, icon = "✅") {
                   const shortLot = targetShorts[0];
                   const matchQty = Math.min(qtyToProcess, shortLot.qty);
                   const profit = (shortLot.rate - rate) * matchQty;
-                  if (includeThisRecord && !isBuy) {
+                  if (includeThisRecord) {
                       if (currency === 'THB') {
-                          periodProfitThb += nativeProfit;
-                          periodProfitThbInBaht += nativeProfit;
+                          periodProfitThb += profit;
+                          periodProfitThbInBaht += rate > 0 ? (profit / rate) : 0;
                       } else {
                           periodProfitVnd += profit;
                       }
@@ -3648,8 +3568,8 @@ window.showToast = function(message, icon = "✅") {
                   const profit = (rate - longLot.rate) * matchQty;
                   if (includeThisRecord) {
                       if (currency === 'THB') {
-                          periodProfitThb += nativeProfit;
-                          periodProfitThbInBaht += nativeProfit;
+                          periodProfitThb += profit;
+                          periodProfitThbInBaht += rate > 0 ? (profit / rate) : 0;
                       } else {
                           periodProfitVnd += profit;
                       }
@@ -3672,8 +3592,7 @@ window.showToast = function(message, icon = "✅") {
           periodProfitVnd,
           periodProfitThbInBaht,
           periodFeeMmk,
-          periodCustomerFeeMmk,
-          totalProfit: periodProfitThb + (periodProfitVnd / (Number(window.GLOBAL_EST_RATE_THB) || 35)) + periodCustomerFeeThb - (periodFeeMmk / (Number(window.GLOBAL_EST_RATE_THB) || 35)),
+          totalProfit: periodProfitThb + periodProfitVnd - periodFeeMmk,
           estimatedThbRate
       };
   }
@@ -3699,7 +3618,7 @@ window.showToast = function(message, icon = "✅") {
       const fmtLotRate = lot => {
           const rate = Number(lot.rate || 0);
           if (!(rate > 0)) return '—';
-          if (lot.currency === 'THB') return `${fmt(rate)} MMK/THB (၁ သိန်း = ${fmt(100000 / rate)} ဘတ်(ထိုင်း))`;
+          if (lot.currency === 'THB') return `${fmt(rate)} MMK/THB (တစ်သိန်း = ${fmt(100000 / rate)} ဘတ်(ထိုင်း))`;
           if (lot.currency === 'VND') return `${fmt(rate)} MMK/VND (၁ ကျပ် = ${fmt(1 / rate)} ဒေါင်)`;
           return fmt(rate);
       };
@@ -3715,16 +3634,11 @@ window.showToast = function(message, icon = "✅") {
           const source = row.sourceTx || {};
           const currency = getDetailCurrency(row);
           const type = String(row.type || '');
-          const spec = getPairFifoSpec(type);
-          const inNum = Number(String(source.inAmt || '').replace(/[^\d.]/g, '')) || 0;
-          const outNum = Number(String(source.outAmt || '').replace(/[^\d.]/g, '')) || 0;
-          if (!spec) return { currency, rate: 0, profitCurrency: 'MMK' };
-          const inventoryAmount = spec.buy ? outNum : inNum;
-          const cashAmount = spec.buy ? inNum : outNum;
-          const realizedRate = currency === 'THB'
-              ? (cashAmount > 0 ? inventoryAmount / cashAmount : 0)
-              : (inventoryAmount > 0 ? cashAmount / inventoryAmount : 0);
-          return { currency, rate: realizedRate, profitCurrency: spec.profitCurrency };
+          const foreign = type.startsWith('MMK') ? source.outAmt : source.inAmt;
+          const mmk = type.startsWith('MMK') ? source.inAmt : source.outAmt;
+          const f = Number(String(foreign || '').replace(/[^\d.]/g, '')) || 0;
+          const m = Number(String(mmk || '').replace(/[^\d.]/g, '')) || 0;
+          return { currency, rate: f > 0 && m > 0 ? m / f : 0 };
       };
       const getFifoCostRate = row => {
           const lots = Array.isArray(row.lotMatches) ? row.lotMatches : [];
@@ -3732,15 +3646,9 @@ window.showToast = function(message, icon = "✅") {
           const cost = lots.reduce((sum, lot) => sum + ((Number(lot.qty) || 0) * (Number(lot.rate) || 0)), 0);
           return qty > 0 ? cost / qty : 0;
       };
-      const foreignFromMmk = (mmk, rate) => Number(rate) > 0 ? Number(mmk || 0) / Number(rate) : 0;
-      const mmkForeignText = (mmk, rate, currency, sign = '') => {
-          const foreign = currency === 'VND' ? 'VND' : 'THB';
-          return `${sign}${fmt(mmk)} MMK ≈ ${sign}${fmt(foreignFromMmk(mmk, rate))} ${foreign}`;
-      };
       const gross = rows.reduce((sum, row) => sum + Number(row.grossProfit || 0), 0);
-      const customerFees = rows.reduce((sum, row) => sum + Number(row.feeRevenueMmk || 0), 0);
       const fees = rows.reduce((sum, row) => sum + Number(row.feeMmk || 0), 0);
-      const net = gross + customerFees - fees;
+      const net = gross - fees;
       const cards = rows.length ? rows.map(row => {
         const realized = getRealizedRate(row);
         const fifoCostRate = getFifoCostRate(row);
@@ -3756,43 +3664,11 @@ window.showToast = function(message, icon = "✅") {
             <div class="rounded-lg bg-purple-50 border border-purple-100 p-2"><span class="text-slate-500">FIFO Cost Rate</span><br><b class="text-purple-800">${esc(fmtSummaryRate(fifoCostRate, currency))}</b></div>
           </div>
           <div class="text-xs font-bold text-slate-600 mb-1">FIFO Lot Matches</div>
-          <div class="space-y-1 text-xs">${row.lotMatches.map((lot, index) => `<div class="flex justify-between gap-2"><span>FIFO Lot ${index + 1}: ${fmt(lot.qty)} × ${fmtLotRate(lot)}</span><span class="font-bold ${Number(lot.profit) >= 0 ? 'text-green-700' : 'text-red-700'}">${fmt(lot.profit)} ${currency === 'THB' ? 'THB' : 'MMK'}</span></div>`).join('')}</div>
-          <div class="mb-2 rounded-lg bg-emerald-50 border border-emerald-100 p-2 text-xs">
-            <div class="font-black text-emerald-800 mb-1">သီးခြား Fee Breakdown</div>
-            ${(() => {
-                const source = row.sourceTx || {};
-                const base = Number(String(source.inAmt || '').replace(/[^\d.]/g, '')) || 0;
-                const payable = Number(String(source.payableInAmt || '').replace(/[^\d.]/g, '')) || 0;
-                const baseCurr = (String(source.inAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1] || '';
-                const payableCurr = (String(source.payableInAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1] || baseCurr;
-                const manualAmount = payable > base && payableCurr === baseCurr ? payable - base : 0;
-                const fee = source.fee && Number(source.fee.amount) > 0 ? source.fee : null;
-                const manualMmk = manualAmount > 0 ? Number(row.feeRevenueMmk || 0) : 0;
-                const manualMmkText = manualMmk > 0 ? ` ≈ +${fmt(manualMmk)} MMK` : '';
-                return `<div class="flex flex-wrap gap-x-3 gap-y-1">
-                  <span>မူရင်း: <b>${fmt(base)} ${esc(baseCurr)}</b> → ${esc(source.outAmt || '')}</span>
-                  ${manualAmount > 0 ? `<span class="text-emerald-700">Manual Fee သီးခြား: <b>+${fmt(manualAmount)} ${esc(baseCurr)}${manualMmkText}</b></span>` : ''}
-                  ${fee ? `<span class="text-amber-700">Transaction Fee သီးခြား: <b>${fmt(fee.amount)} ${esc(fee.currency || '')}</b></span>` : ''}
-                </div>`;
-            })()}
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 border-t mt-2 pt-2 text-xs text-right"><span>Gross<br><b>${fmt(row.grossProfit)} ${esc(row.profitCurrency || realized.profitCurrency || 'MMK')}</b></span><span>Customer Fee<br><b class="text-emerald-700">+${fmt(row.feeRevenueProfit)} ${esc(row.profitCurrency || realized.profitCurrency || 'MMK')}</b></span><span>Expense Fee<br><b class="text-red-600">-${fmt(row.expenseProfit)} ${esc(row.profitCurrency || realized.profitCurrency || 'MMK')}</b></span><span>Net<br><b class="text-green-700">${fmt(row.netProfit)} ${esc(row.profitCurrency || realized.profitCurrency || 'MMK')}</b></span></div>
+          <div class="space-y-1 text-xs">${row.lotMatches.map((lot, index) => `<div class="flex justify-between gap-2"><span>FIFO Lot ${index + 1}: ${fmt(lot.qty)} × ${fmtLotRate(lot)}</span><span class="font-bold ${Number(lot.profit) >= 0 ? 'text-green-700' : 'text-red-700'}">${fmt(lot.profit)} MMK</span></div>`).join('')}</div>
+          <div class="grid grid-cols-3 gap-2 border-t mt-2 pt-2 text-xs text-right"><span>Gross<br><b>${fmt(row.grossProfit)} MMK</b></span><span>Fee<br><b class="text-red-600">-${fmt(row.feeMmk)} MMK</b></span><span>Net<br><b class="text-green-700">${fmt(row.netProfit)} MMK</b></span></div>
         </div>`;
       }).join('') : '<div class="text-center text-slate-500 py-8">ဒီကာလအတွင်း FIFO ဖြင့် Realized Profit ဖြစ်သော Success Transaction မရှိပါ။</div>';
-      const summaryByCurrency = {};
-      rows.forEach(row => {
-          const realized = getRealizedRate(row);
-          const currency = realized.currency || row.lotMatches?.[0]?.currency || 'THB';
-          if (!summaryByCurrency[currency]) summaryByCurrency[currency] = { rate: 0, gross: 0, customerFees: 0, expenses: 0, net: 0 };
-          const item = summaryByCurrency[currency];
-          item.rate = item.rate || realized.rate;
-          item.gross += Number(row.grossProfit || 0);
-          item.customerFees += Number(row.feeRevenueProfit || 0);
-          item.expenses += Number(row.expenseProfit || 0);
-          item.net += Number(row.netProfit || 0);
-      });
-      const nativeSummary = key => Object.entries(summaryByCurrency).map(([currency, item]) => `<span>${fmt(item[key])} ${currency === 'THB' ? 'THB' : 'MMK'}</span>`).join('<br>') || '<span class="text-slate-400">—</span>';
-      content.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 text-center text-xs"><div class="bg-slate-50 rounded-lg p-2">Included<br><b class="text-base">${rows.length}</b></div><div class="bg-slate-50 rounded-lg p-2">Gross Profit<br><b class="text-base">${nativeSummary('gross')}</b></div><div class="bg-emerald-50 rounded-lg p-2">Customer Fees<br><b class="text-base text-emerald-700">+${nativeSummary('customerFees')}</b></div><div class="bg-green-50 rounded-lg p-2">Net Profit<br><b class="text-base text-green-700">${nativeSummary('net')}</b><br><span class="text-red-600">Expenses -${nativeSummary('expenses')}</span></div></div>${cards}`;
+      content.innerHTML = `<div class="grid grid-cols-3 gap-2 mb-4 text-center text-xs"><div class="bg-slate-50 rounded-lg p-2">Included<br><b class="text-base">${rows.length}</b></div><div class="bg-slate-50 rounded-lg p-2">Gross Profit<br><b class="text-base">${fmt(gross)} MMK</b></div><div class="bg-green-50 rounded-lg p-2">Net Profit<br><b class="text-base text-green-700">${fmt(net)} MMK</b><br><span class="text-red-600">Fees -${fmt(fees)} MMK</span></div></div>${cards}`;
       modal.style.display = 'flex';
   };
 
@@ -4006,7 +3882,7 @@ window.showToast = function(message, icon = "✅") {
 
       const historyRecord = {
         id: invId, type: type, rate: savedRate, inAmt: inAmtStr, outAmt: outAmtStr,
-        method: "Manual Lot", profit: 0, status: 'Pending', timestamp: new Date().toISOString(), tz: ADMIN_TIMEZONE, deviceId: currentDeviceId, customerName: "—",
+        method: "Manual Lot", profit: 0, status: 'Success', timestamp: new Date().toISOString(), tz: ADMIN_TIMEZONE, deviceId: currentDeviceId, customerName: "—",
         ledgerIn: toAcc,
         ledgerOut: fromAcc,
         userRole: String(CURRENT_ROLE || '').toUpperCase()
@@ -4014,15 +3890,17 @@ window.showToast = function(message, icon = "✅") {
 
       try {
           await firebase.firestore().collection("exchange_history").doc(invId).set(historyRecord);
-          // Post ledger movement and Success status together. If this fails, the record remains Pending.
-          let balanceChanges = [];
-          if (toAcc) balanceChanges.push({ id: toAcc, change: inNumeric });
-          if (fromAcc) balanceChanges.push({ id: fromAcc, change: -outNumeric });
-          const successAt = new Date().toISOString();
-          await window.commitHistoryAndBalancesAtomically(historyRecord, 'Pending', { status: 'Success', successAt }, balanceChanges);
-          historyRecord.status = 'Success'; historyRecord.successAt = successAt;
           if (!allLoadedHistory.some(t => t.id === invId)) allLoadedHistory.unshift(historyRecord);
-          if (typeof loadTreasuryData === 'function') loadTreasuryData();
+          
+          // 🌟 အရေးကြီးဆုံးအချက်: လက်ကျန်ငွေ တွက်ချက်ခြင်း
+          let balanceChanges = [];
+          if (toAcc) balanceChanges.push({ id: toAcc, change: inNumeric }); 
+          if (fromAcc) balanceChanges.push({ id: fromAcc, change: -outNumeric });
+
+          if (balanceChanges.length > 0) {
+              await window.updateBalancesSafely(balanceChanges);
+              if (typeof loadTreasuryData === 'function') loadTreasuryData();
+          }
           
           let alertMsg = `➕ <b>Manual Lot ထည့်သွင်းမှု အသစ်</b>\n\n`;
           alertMsg += `ID: <code>${invId}</code>\n`;
@@ -5024,14 +4902,12 @@ window.autoCancelOldPendingLots = async function(dataArray) {
     const promptPayId = file.slice(3).trim();
     let amt = parseFloat(document.getElementById('thbIn')?.value.replace(/,/g,'')) || 0;
     if(amt <= 0) amt = parseFloat(document.getElementById('thbOut')?.value.replace(/,/g,'')) || 0;
-    amt = getPromptPayReceiptAmount(amt);
     try { imgUrl = await addPromptPayLogoToQrDataUrl(generatePromptPayQrDataUrl(promptPayId, amt)); }
     catch (e) { console.warn('PromptPay local QR generation failed:', e); imgUrl = ''; }
 } else if (file.startsWith('TM:')) {
     // ပမာဏကို thbIn သို့မဟုတ် thbOut မှ ဖမ်းယူခြင်း
     let amt = parseFloat(document.getElementById('thbIn')?.value.replace(/,/g,'')) || 0;
     if(amt <= 0) amt = parseFloat(document.getElementById('thbOut')?.value.replace(/,/g,'')) || 0;
-    amt = getPromptPayReceiptAmount(amt);
     
     // ပမာဏ 0 ထက်ကြီးမှ Link အမှန်ကို Generate လုပ်မည်
     let tmLink = (amt > 0) ? generateTrueMoneyLink(amt) : "https://tmn.app.link/fcRfbMKlS3b";
@@ -5701,8 +5577,6 @@ else payload = { banks: FIREBASE_BANKS, bankOrder: FIREBASE_BANK_ORDER, qrs: FIR
               rateSaveTimer = setTimeout(async () => {
                   if (!dbRef) return;
                   const ratesToSave = collectRateValues();
-                  const rateKeys = ['rate100kIn','ratePerThbIn','rate100kOut','ratePerThbOut','rateVndIn','rateVndOut'];
-                  rateKeys.forEach(key => { if (!Object.prototype.hasOwnProperty.call(ratesToSave, key)) ratesToSave[key] = firebase.firestore.FieldValue.delete(); });
                   if (Object.keys(ratesToSave).length > 0) {
                       const updatedAt = new Date().toISOString();
                       const deviceId = CURRENT_DEVICE_ID || 'Unknown';
@@ -6050,255 +5924,12 @@ function openAdmin() {
       if (currency === 'VND' && type.includes('VND') && a > 0 && b > 0) return n * (type === 'VND ➔ MMK' ? b / a : a / b);
       return currency === 'THB' ? n * (Number(window.GLOBAL_EST_RATE_THB) || 35) : n;
   }
-  // Master Account ထဲဝင်မည့် ငွေသည် Customer ပေးရမည့် payable amount ဖြစ်ရမည်။
-  // FIFO/Profit အတွက်တော့ မူရင်း inAmt ကိုသာ ဆက်သုံးမည်။
-  function getTxInboundBalanceAmount(tx) {
-      const base = parseNum(tx?.inAmt) || 0;
-      const payable = parseNum(tx?.payableInAmt) || 0;
-      const baseCurrency = (String(tx?.inAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1]?.toUpperCase() || '';
-      const payableCurrency = (String(tx?.payableInAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1]?.toUpperCase() || baseCurrency;
-      return payable > 0 && payableCurrency === baseCurrency ? payable : base;
-  }
-  function manualCustomerFeeMmk(tx) {
-      const base = parseFloat(String(tx?.inAmt || '').replace(/[^\d.]/g, '')) || 0;
-      const payable = parseFloat(String(tx?.payableInAmt || '').replace(/[^\d.]/g, '')) || 0;
-      const baseCurrency = (String(tx?.inAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1]?.toUpperCase() || '';
-      const payableCurrency = (String(tx?.payableInAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1]?.toUpperCase() || baseCurrency;
-      const storedFee = Number(tx?.manualFee?.amount) > 0 ? Number(tx.manualFee.amount) : 0;
-      const storedFeeCurrency = String(tx?.manualFee?.currency || '').toUpperCase();
-      const diff = storedFee > 0 ? storedFee : payable - base;
-      const feeCurrency = storedFee > 0 ? storedFeeCurrency : payableCurrency;
-      if (!(diff > 0) || !baseCurrency || feeCurrency !== baseCurrency) return 0;
-      const type = tx?.type || '';
-      const out = parseFloat(String(tx?.outAmt || '').replace(/[^\d.]/g, '')) || 0;
-      if (baseCurrency === 'MMK') return diff;
-      if (!(base > 0) || !(out > 0)) return 0;
-      return diff * (type === `${baseCurrency} ➔ MMK` ? out / base : base / out);
-  }
-  function transactionAddOnFeeMmk(tx) {
-      return ['add_on_top'].includes(String(tx?.fee?.mode || '')) && Number(tx?.fee?.amount) > 0
-          ? feeRateToMmk(tx, tx.fee.currency)
-          : 0;
-  }
-  function manualCustomerFeeThb(tx) {
-      const base = parseFloat(String(tx?.inAmt || '').replace(/[^\d.]/g, '')) || 0;
-      const payable = parseFloat(String(tx?.payableInAmt || '').replace(/[^\d.]/g, '')) || 0;
-      const baseCurrency = (String(tx?.inAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1]?.toUpperCase() || '';
-      const payableCurrency = (String(tx?.payableInAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1]?.toUpperCase() || baseCurrency;
-      const storedFee = Number(tx?.manualFee?.amount) > 0 ? Number(tx.manualFee.amount) : 0;
-      const storedFeeCurrency = String(tx?.manualFee?.currency || '').toUpperCase();
-      if (storedFee > 0 && storedFeeCurrency === 'THB') return storedFee;
-      const diff = payable - base;
-      if (!(diff > 0) || payableCurrency !== baseCurrency) return 0;
-      if (baseCurrency === 'THB') return diff;
-      const out = parseFloat(String(tx?.outAmt || '').replace(/[^\d.]/g, '')) || 0;
-      if (!(base > 0) || !(out > 0)) return 0;
-      const feeMmk = diff * (String(tx?.type || '') === `${baseCurrency} ➔ MMK` ? out / base : base / out);
-      const mmkPerThb = Number(window.GLOBAL_EST_RATE_THB) || (100000 / (Number(document.getElementById('rate100kOut')?.value) || 650));
-      return mmkPerThb > 0 ? feeMmk / mmkPerThb : 0;
-  }
-  function transactionAddOnFeeThb(tx) {
-      if (tx?.fee?.mode !== 'add_on_top' || !(Number(tx.fee.amount) > 0)) return 0;
-      const currency = String(tx.fee.currency || '').toUpperCase();
-      if (currency === 'THB') return Number(tx.fee.amount);
-      const mmk = transactionAddOnFeeMmk(tx);
-      const mmkPerThb = Number(window.GLOBAL_EST_RATE_THB) || (100000 / (Number(document.getElementById('rate100kOut')?.value) || 650));
-      return mmkPerThb > 0 ? mmk / mmkPerThb : 0;
-  }
-  function getProfitCurrencyForTx(tx) {
-      return getPairFifoSpec(tx?.type)?.profitCurrency || 'MMK';
-  }
-  function getMmkPerThbForTx(tx) {
-      const type = String(tx?.type || '');
-      const a = parseNum(tx?.inAmt) || 0;
-      const b = parseNum(tx?.outAmt) || 0;
-      if (type === 'THB ➔ MMK' && a > 0 && b > 0) return b / a;
-      if (type === 'MMK ➔ THB' && a > 0 && b > 0) return a / b;
-      return Number(window.GLOBAL_EST_RATE_THB) || 0;
-  }
-  function transactionFeeInProfitCurrency(tx) {
-      const mmk = feeRateToMmk(tx, tx?.fee?.currency);
-      return getProfitCurrencyForTx(tx) === 'THB' ? (getMmkPerThbForTx(tx) > 0 ? mmk / getMmkPerThbForTx(tx) : 0) : mmk;
-  }
-  function customerFeeInProfitCurrency(tx) {
-      return getProfitCurrencyForTx(tx) === 'THB'
-          ? manualCustomerFeeThb(tx) + transactionCustomerFeeThb(tx)
-          : manualCustomerFeeMmk(tx) + transactionCustomerFeeMmk(tx);
-  }
   function feeMmkToThb(mmk) { const r = Number(window.GLOBAL_EST_RATE_THB) || 35; return r > 0 ? mmk / r : 0; }
-  // Transaction Fee accounting is isolated from Manual Fee/FIFO:
-  // business_paid = business expense only; add_on_top/deduct also adjust the selected
-  // transaction side in its native currency. Base inAmt/outAmt remain immutable.
-  function transactionFeeAmountInCurrency(tx, fee, targetCurrency) {
-      const source = String(fee?.currency || '').toUpperCase();
-      const target = String(targetCurrency || '').toUpperCase();
-      const amount = Number(fee?.amount) || 0;
-      if (!(amount > 0) || !target) return 0;
-      if (source === target) return amount;
-      const mmk = feeRateToMmk({ ...(tx || {}), fee }, source);
-      if (!(mmk > 0)) return 0;
-      if (target === 'MMK') return mmk;
-      if (target === 'THB') {
-          const mmkPerThb = getMmkPerThbForTx(tx) || Number(window.GLOBAL_EST_RATE_THB) || 0;
-          return mmkPerThb > 0 ? mmk / mmkPerThb : 0;
-      }
-      if (target === 'VND') {
-          const type = String(tx?.type || '');
-          const a = parseNum(tx?.inAmt) || 0, b = parseNum(tx?.outAmt) || 0;
-          const vndPerMmk = type === 'MMK ➔ VND' && a > 0 && b > 0 ? b / a : (type === 'VND ➔ MMK' && a > 0 && b > 0 ? a / b : 0);
-          return vndPerMmk > 0 ? mmk * vndPerMmk : 0;
-      }
-      return 0;
-  }
-  function transactionFeeSideBalanceChanges(tx, fee, sign = 1) {
-      const changes = [];
-      const mode = String(fee?.mode || 'business_paid');
-      if (!fee || mode === 'business_paid' || !fee.side) return changes;
-      const inCurrency = (String(tx?.inAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1]?.toUpperCase() || '';
-      const outCurrency = (String(tx?.outAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1]?.toUpperCase() || '';
-      const side = fee.side === 'out' ? 'out' : 'in';
-      const currency = side === 'out' ? outCurrency : inCurrency;
-      const amount = transactionFeeAmountInCurrency(tx, fee, currency);
-      if (!(amount > 0)) return changes;
-      // THB ➔ MMK example: in is THB and out is MMK.
-      // add_on_top: inbound customer payment increases, or outbound MMK payout decreases.
-      // deduct: the selected side is reduced in both cases; outbound uses the converted currency.
-      const direction = mode === 'add_on_top' ? (side === 'in' ? 1 : -1) : -1;
-      const totalChange = sign * direction * amount;
-      const split = Array.isArray(tx?.ledgerOutSplit) ? tx.ledgerOutSplit.filter(x => x?.id && Number(x.amount) > 0) : [];
-      if (side === 'out' && split.length) {
-          const totalOut = split.reduce((sum, x) => sum + Number(x.amount || 0), 0) || 0;
-          split.forEach(x => changes.push({ id: x.id, change: totalOut > 0 ? totalChange * (Number(x.amount) / totalOut) : 0 }));
-      } else {
-          const id = side === 'out' ? tx?.ledgerOut : tx?.ledgerIn;
-          if (id) changes.push({ id, change: totalChange });
-      }
-      return changes;
-  }
-  function transactionCustomerFeeMmk(tx) {
-      const fee = tx?.fee;
-      return fee && ['add_on_top', 'deduct'].includes(String(fee.mode || '')) ? feeRateToMmk(tx, fee.currency) : 0;
-  }
-
-  function transactionCustomerFeeThb(tx) {
-      const fee = tx?.fee;
-      if (!fee || !['add_on_top', 'deduct'].includes(String(fee.mode || ''))) return 0;
-      if (String(fee.currency || '').toUpperCase() === 'THB') return Number(fee.amount) || 0;
-      const mmk = transactionCustomerFeeMmk(tx);
-      const mmkPerThb = getMmkPerThbForTx(tx) || Number(window.GLOBAL_EST_RATE_THB) || 0;
-      return mmkPerThb > 0 ? mmk / mmkPerThb : 0;
-  }
-
-  async function commitFeeMutationAtomically(tx, nextFee, expenseRecord) {
-      if (!tx || !tx.id || !dbRef) throw new Error('Fee transaction context မပြည့်စုံပါ။');
-      const historyRef = getHistoryDocRef(tx);
-      const eid = `FEE_${tx.id}`;
-      const nextFeeValue = nextFee && Number(nextFee.amount) > 0 ? nextFee : null;
-      const changes = {};
-      const addChange = (id, amount) => {
-          if (!id || !Number.isFinite(Number(amount)) || Number(amount) === 0) return;
-          changes[id] = (changes[id] || 0) + Number(amount);
-      };
-      const oldFee = tx.fee && Number(tx.fee.amount) > 0 ? tx.fee : null;
-      if (oldFee?.ledger) addChange(oldFee.ledger, Number(oldFee.amount));
-      if (nextFeeValue?.ledger) addChange(nextFeeValue.ledger, -Number(nextFeeValue.amount));
-
-      await firebase.firestore().runTransaction(async firestoreTx => {
-          const historySnap = await firestoreTx.get(historyRef);
-          const adminSnap = await firestoreTx.get(dbRef);
-          if (!historySnap.exists) throw new Error('Invoice မတွေ့ပါ။');
-          const current = historySnap.data() || {};
-          const currentFee = current.fee && Number(current.fee.amount) > 0 ? current.fee : null;
-          const currentChanges = {};
-          if (currentFee?.ledger) currentChanges[currentFee.ledger] = (currentChanges[currentFee.ledger] || 0) + Number(currentFee.amount);
-          if (nextFeeValue?.ledger) currentChanges[nextFeeValue.ledger] = (currentChanges[nextFeeValue.ledger] || 0) - Number(nextFeeValue.amount);
-          const sideTx = { ...tx, ...current };
-          transactionFeeSideBalanceChanges(sideTx, currentFee, -1).forEach(x => { currentChanges[x.id] = (currentChanges[x.id] || 0) + x.change; });
-          transactionFeeSideBalanceChanges(sideTx, nextFeeValue, +1).forEach(x => { currentChanges[x.id] = (currentChanges[x.id] || 0) + x.change; });
-          const adminData = adminSnap.exists ? (adminSnap.data() || {}) : {};
-          const treasury = adminData.treasuryAccounts && typeof adminData.treasuryAccounts === 'object' ? adminData.treasuryAccounts : {};
-          const banks = adminData.banks && typeof adminData.banks === 'object' ? adminData.banks : {};
-          const qrs = Array.isArray(adminData.qrs) ? JSON.parse(JSON.stringify(adminData.qrs)) : [];
-          const updatePairs = [];
-          Object.entries(currentChanges).forEach(([id, change]) => {
-              if (!change) return;
-              if (treasury[id]) updatePairs.push(new firebase.firestore.FieldPath('treasuryAccounts', id, 'balance'), firebase.firestore.FieldValue.increment(change));
-              else if (id.startsWith('BANK_')) {
-                  const bankId = id.slice(5);
-                  if (!banks[bankId]) throw new Error(`Bank wallet မတွေ့ပါ (${bankId})။`);
-                  updatePairs.push(new firebase.firestore.FieldPath('banks', bankId, 'balance'), firebase.firestore.FieldValue.increment(change));
-              } else if (id.startsWith('QR_')) {
-                  const qrIndex = Number(id.slice(3));
-                  if (!Number.isInteger(qrIndex) || !qrs[qrIndex]) throw new Error(`QR wallet မတွေ့ပါ (${id})။`);
-                  qrs[qrIndex].balance = (Number(qrs[qrIndex].balance) || 0) + change;
-              }
-          });
-          const existingExpenses = adminData.expenses && typeof adminData.expenses === 'object' ? { ...adminData.expenses } : {};
-          const existingOrder = Array.isArray(adminData.expenseOrder) ? [...adminData.expenseOrder] : [];
-          if (nextFeeValue && expenseRecord) {
-              existingExpenses[eid] = expenseRecord;
-              if (!existingOrder.includes(eid)) existingOrder.push(eid);
-          } else {
-              delete existingExpenses[eid];
-              while (existingOrder.includes(eid)) existingOrder.splice(existingOrder.indexOf(eid), 1);
-          }
-          if (Object.keys(currentChanges).some(id => id.startsWith('QR_'))) updatePairs.push('qrs', qrs);
-          updatePairs.push('expenses', existingExpenses, 'expenseOrder', existingOrder);
-          if (updatePairs.length) firestoreTx.update(dbRef, ...updatePairs);
-          firestoreTx.update(historyRef, { fee: nextFeeValue ? nextFeeValue : firebase.firestore.FieldValue.delete() });
-      });
-      return nextFeeValue;
-  }
-  async function deleteTransactionAtomically(tx, balanceChanges = []) {
-      const historyRef = getHistoryDocRef(tx);
-      await firebase.firestore().runTransaction(async firestoreTx => {
-          const historySnap = await firestoreTx.get(historyRef);
-          const adminSnap = await firestoreTx.get(dbRef);
-          if (!historySnap.exists) throw new Error('Invoice မတွေ့ပါ။');
-          const current = historySnap.data() || {};
-          const changes = {};
-          (balanceChanges || []).forEach(item => { if (item?.id && Number(item.change)) changes[item.id] = (changes[item.id] || 0) + Number(item.change); });
-          if (current.fee?.ledger && Number(current.fee.amount) > 0) changes[current.fee.ledger] = (changes[current.fee.ledger] || 0) + Number(current.fee.amount);
-          transactionFeeSideBalanceChanges({ ...tx, ...current }, current.fee, -1).forEach(x => { changes[x.id] = (changes[x.id] || 0) + x.change; });
-          const data = adminSnap.exists ? (adminSnap.data() || {}) : {};
-          const treasury = data.treasuryAccounts && typeof data.treasuryAccounts === 'object' ? data.treasuryAccounts : {};
-          const banks = data.banks && typeof data.banks === 'object' ? data.banks : {};
-          const qrs = Array.isArray(data.qrs) ? JSON.parse(JSON.stringify(data.qrs)) : [];
-          const pairs = [];
-          Object.entries(changes).forEach(([id, change]) => {
-              if (treasury[id]) pairs.push(new firebase.firestore.FieldPath('treasuryAccounts', id, 'balance'), firebase.firestore.FieldValue.increment(change));
-              else if (id.startsWith('BANK_')) {
-                  const bankId = id.slice(5); if (!banks[bankId]) throw new Error(`Bank wallet မတွေ့ပါ (${bankId})။`);
-                  pairs.push(new firebase.firestore.FieldPath('banks', bankId, 'balance'), firebase.firestore.FieldValue.increment(change));
-              } else if (id.startsWith('QR_')) {
-                  const i = Number(id.slice(3)); if (!Number.isInteger(i) || !qrs[i]) throw new Error(`QR wallet မတွေ့ပါ (${id})။`);
-                  qrs[i].balance = (Number(qrs[i].balance) || 0) + change;
-              }
-          });
-          const expenses = data.expenses && typeof data.expenses === 'object' ? { ...data.expenses } : {};
-          const order = Array.isArray(data.expenseOrder) ? [...data.expenseOrder] : [];
-          delete expenses[`FEE_${tx.id}`];
-          while (order.includes(`FEE_${tx.id}`)) order.splice(order.indexOf(`FEE_${tx.id}`), 1);
-          if (Object.keys(changes).some(id => id.startsWith('QR_'))) pairs.push('qrs', qrs);
-          pairs.push('expenses', expenses, 'expenseOrder', order);
-          if (pairs.length) firestoreTx.update(dbRef, ...pairs);
-          firestoreTx.delete(historyRef);
-      });
-  }
   function getFeeLedgerOptions(selected) {
       const sel = document.getElementById('txFeeLedger'); if (!sel) return;
       const wanted = document.getElementById('txFeeCurrency')?.value || '';
-      const accounts = [];
-      Object.keys(typeof FIREBASE_TREASURY !== 'undefined' ? FIREBASE_TREASURY : {}).forEach(id => {
-          const a = FIREBASE_TREASURY[id] || {}; accounts.push({ id, name: a.name || id, currency: a.currency || 'MMK' });
-      });
-      (typeof FIREBASE_BANK_ORDER !== 'undefined' ? FIREBASE_BANK_ORDER : Object.keys(FIREBASE_BANKS || {})).forEach(id => {
-          const a = FIREBASE_BANKS?.[id]; if (a && !a.ledger) accounts.push({ id: `BANK_${id}`, name: `${a.name || id} (Standalone)`, currency: a.currency || 'MMK' });
-      });
-      (typeof FIREBASE_QRS !== 'undefined' ? FIREBASE_QRS : []).forEach((a, i) => {
-          if (a && !a.ledger) accounts.push({ id: `QR_${i}`, name: `${a.name || a.file || `QR ${i}`} (Standalone)`, currency: a.currency || 'MMK' });
-      });
-      sel.innerHTML = '<option value="">မရွေးထားပါ</option>' + accounts.filter(a => !wanted || !a.currency || a.currency === wanted).map(a => `<option value="${a.id}" ${a.id === (selected || '') ? 'selected' : ''}>${smartEscapeHtml(a.name)} (${a.currency})</option>`).join('');
+      const accounts = typeof FIREBASE_TREASURY !== 'undefined' ? FIREBASE_TREASURY : {};
+      sel.innerHTML = '<option value="">မရွေးထားပါ</option>' + Object.keys(accounts).filter(id => !wanted || !accounts[id].currency || accounts[id].currency === wanted).map(id => `<option value="${id}" ${id === (selected || '') ? 'selected' : ''}>${smartEscapeHtml(accounts[id].name || id)} (${accounts[id].currency || ''})</option>`).join('');
   }
   window.refreshFeeLedgerOptions = function(){ getFeeLedgerOptions(document.getElementById('txFeeLedger')?.value || ''); };
   function renderFeeTypeOptions(selected) {
@@ -6397,17 +6028,18 @@ function openAdmin() {
       let tx = idx >= 0 ? allLoadedHistory[idx] : null;
       let old = tx?.fee || null;
       if (!old && id) {
-          const lookupTx = { id, agentEmail: isAgentRole() ? currentAgentOwnerEmail() : '' };
-          const snap = await getHistoryDocRef(lookupTx).get();
+          const snap = await firebase.firestore().collection('exchange_history').doc(id).get();
           if (snap.exists) { tx = snap.data(); old = tx.fee || null; }
       }
       if (!id || !old || !Number(old.amount)) { if (!fromExpense) window.closeTxFeeModal(); return; }
       if (!fromExpense && !confirm('ဤ Transaction ၏ Fee ကို ဖျက်မည်မှာ သေချာပါသလား?')) return;
       try {
-          await commitFeeMutationAtomically(tx || { id }, null, null);
           const eid='FEE_'+id;
+          const updates = { fee: firebase.firestore.FieldValue.delete() };
+          await getHistoryDocRef(tx || { id }).update(updates);
+          if (old.ledger && typeof window.updateBalancesSafely === 'function') await window.updateBalancesSafely([{id:old.ledger, change:Number(old.amount)}]);
           delete FIREBASE_EXPENSES[eid]; FIREBASE_EXPENSE_ORDER=FIREBASE_EXPENSE_ORDER.filter(x=>x!==eid);
-          if (old.ledger) { const account = window.getLedgerAccount(old.ledger); if (account) account.balance = (Number(account.balance) || 0) + Number(old.amount); }
+          await dbRef.update({['expenses.'+eid]:firebase.firestore.FieldValue.delete(), expenseOrder:firebase.firestore.FieldValue.arrayRemove(eid)});
           if (idx >= 0) allLoadedHistory[idx].fee = undefined;
           if (!fromExpense) window.closeTxFeeModal();
           renderHistoryRows(allLoadedHistory); renderExpenseList();
@@ -6422,14 +6054,11 @@ function openAdmin() {
       const feeType=(document.getElementById('txFeeType').value||'').trim() || 'Other';
       const fee=amount>0?{amount,currency:document.getElementById('txFeeCurrency').value,mode:document.getElementById('txFeeMode').value,side:document.getElementById('txFeeMode').value === 'business_paid' ? '' : document.getElementById('txFeeSide').value,type:feeType,ledger:document.getElementById('txFeeLedger').value}:null;
       try {
+          await getHistoryDocRef(tx).update({fee:fee||firebase.firestore.FieldValue.delete()});
           const eid='FEE_'+id;
-          let expenseRecord = null;
-          if (fee) { const mmk=feeRateToMmk({...tx,fee},fee.currency); expenseRecord={id:eid,desc:`${fee.type} - ${id}`,amount:fee.amount,currency:fee.currency,ledger:fee.ledger||'',date:(tx.timestamp||new Date().toISOString()).slice(0,10),linkedTransactionId:id,feeMmk:mmk,feeThb:feeMmkToThb(mmk),isTransactionFee:true}; }
-          await commitFeeMutationAtomically(tx, fee, expenseRecord);
-          if (fee) { FIREBASE_EXPENSES[eid]=expenseRecord; if(!FIREBASE_EXPENSE_ORDER.includes(eid))FIREBASE_EXPENSE_ORDER.push(eid); }
-          else { delete FIREBASE_EXPENSES[eid]; FIREBASE_EXPENSE_ORDER=FIREBASE_EXPENSE_ORDER.filter(x=>x!==eid); }
-          if (old.ledger) { const account = window.getLedgerAccount(old.ledger); if (account) account.balance = (Number(account.balance) || 0) + Number(old.amount); }
-          if (fee?.ledger) { const account = window.getLedgerAccount(fee.ledger); if (account) account.balance = (Number(account.balance) || 0) - Number(fee.amount); }
+          if(old.amount && old.ledger && typeof window.updateBalancesSafely==='function') await window.updateBalancesSafely([{id:old.ledger,change:Number(old.amount)}]);
+          if(old.amount){delete FIREBASE_EXPENSES[eid]; FIREBASE_EXPENSE_ORDER=FIREBASE_EXPENSE_ORDER.filter(x=>x!==eid); await dbRef.update({['expenses.'+eid]:firebase.firestore.FieldValue.delete(),expenseOrder:firebase.firestore.FieldValue.arrayRemove(eid)});}
+          if(fee){const mmk=feeRateToMmk({...tx,fee},fee.currency); FIREBASE_EXPENSES[eid]={id:eid,desc:`${fee.type} - ${id}`,amount:fee.amount,currency:fee.currency,ledger:fee.ledger||'',date:(tx.timestamp||new Date().toISOString()).slice(0,10),linkedTransactionId:id,feeMmk:mmk,feeThb:feeMmkToThb(mmk),isTransactionFee:true}; if(!FIREBASE_EXPENSE_ORDER.includes(eid))FIREBASE_EXPENSE_ORDER.push(eid); await dbRef.update({['expenses.'+eid]:FIREBASE_EXPENSES[eid],expenseOrder:firebase.firestore.FieldValue.arrayUnion(eid)}); if(fee.ledger&&typeof window.updateBalancesSafely==='function') await window.updateBalancesSafely([{id:fee.ledger,change:-fee.amount}]);}
           allLoadedHistory[idx].fee=fee||undefined; if(!fromConfirm) window.closeTxFeeModal(); renderHistoryRows(allLoadedHistory); renderExpenseList(); if(typeof refreshFifoDashboard==='function')refreshFifoDashboard(true); if(typeof window.showToast==='function')window.showToast('Transaction Fee သိမ်းပြီးပါပြီ။','💳');
       } catch(e) { alert('Fee သိမ်းရာတွင် အခက်အခဲရှိပါသည်: '+e.message); }
   };
@@ -6529,20 +6158,12 @@ function openAdmin() {
   window.deleteExpense = async function(id) {
       if(!confirm("ဤ အသုံးစရိတ်မှတ်တမ်းကို ဖျက်ရန် သေချာပါသလား?\n(မှတ်ချက်: ငွေသေတ္တာမှ နှုတ်ထားပြီးပါက အလိုအလျောက် ပြန်ပေါင်းပေးမည်မဟုတ်ပါ။ လက်ကျန်ငွေကို ကိုယ်တိုင် သွားရောက်ချိန်ညှိပါ။)")) return;
       
-      const expenseToDelete = FIREBASE_EXPENSES[id];
-      const linkedTxId = expenseToDelete?.linkedTransactionId;
+      const linkedTxId = FIREBASE_EXPENSES[id]?.linkedTransactionId;
       if (linkedTxId) {
           const feeIdx = allLoadedHistory.findIndex(x => x.id === linkedTxId);
           if (feeIdx >= 0) {
               document.getElementById('txFeeInvId').textContent = linkedTxId;
               return window.removeTxFee(true, linkedTxId);
-          }
-      }
-      if (expenseToDelete?.isInternalTransferFee && expenseToDelete.ledger && Number(expenseToDelete.amount) > 0) {
-          try {
-              await window.updateBalancesSafely([{ id: expenseToDelete.ledger, change: Number(expenseToDelete.amount) }]);
-          } catch (e) {
-              return alert("Internal Transfer Fee ကို ဖျက်ပြီး လက်ကျန်ပြန်ပေါင်းရာတွင် အခက်အခဲရှိပါသည်။");
           }
       }
       delete FIREBASE_EXPENSES[id];
@@ -7277,7 +6898,7 @@ function openAdmin() {
       (Array.isArray(allLoadedHistory) ? allLoadedHistory : []).forEach(tx => {
           const active = tx.status === 'Success' || tx.status === 'Owing';
           if (!active) return;
-          if (tx.status === 'Success' && matches(tx.ledgerIn)) rows.push({ date: tx.successAt || tx.timestamp, id: tx.id, type: tx.type, status: tx.status, direction: 'In', amount: getTxInboundBalanceAmount(tx), note: tx.customerName || '' });
+          if (tx.status === 'Success' && matches(tx.ledgerIn)) rows.push({ date: tx.successAt || tx.timestamp, id: tx.id, type: tx.type, status: tx.status, direction: 'In', amount: getNum(tx.inAmt), note: tx.customerName || '' });
           if (Array.isArray(tx.ledgerOutSplit) && tx.ledgerOutSplit.length) {
               tx.ledgerOutSplit.forEach(split => { if (matches(split.id)) rows.push({ date: tx.timestamp, id: tx.id, type: tx.type, status: tx.status, direction: 'Out', amount: Number(split.amount) || 0, note: tx.customerName || '' }); });
           } else if (matches(tx.ledgerOut)) {
@@ -7305,6 +6926,11 @@ function openAdmin() {
               if (matches(t.transferToId) || legacyIn) rows.push({ date: t.timestamp, id: `TR-${doc.id.slice(0, 7)}`, type: 'Internal Transfer', status: 'Transfer', direction: 'In', amount, note: `မှ ${t.transferFromName || t.transferFromId || legacyText}` });
           });
       } catch (e) { console.warn('Internal transfer activity unavailable:', e?.message || e); }
+      // Manual adjustments are stored in admin_data.treasuryAdjustments; include them in the account ledger.
+      Object.values(FIREBASE_TREASURY_ADJUSTMENTS || {}).forEach(a => {
+          if (!a || String(a.accountId) !== String(accountId)) return;
+          rows.push({ date: a.timestamp, id: `ADJ-${String(a.id || '').slice(-7)}`, type: `Adjustment — ${a.reason || ''}`, status: 'Adjustment', direction: Number(a.change || 0) >= 0 ? 'In' : 'Out', amount: Math.abs(Number(a.change || 0)), note: `${a.before ?? 0} → ${a.after ?? 0}` });
+      });
       try {
           const adjustmentSnap = await firebase.firestore().collection('treasury_adjustments').where('accountId', '==', accountId).get();
           adjustmentSnap.forEach(doc => {
@@ -7755,34 +7381,16 @@ function openAdmin() {
       } catch (e) { alert("ဖျက်ရာတွင် အခက်အခဲရှိပါသည်။"); }
   }
 
-  window.closeInternalTransferNotice = function() {
-      const modal = document.getElementById('internalTransferNoticeModal');
-      if (modal) modal.style.display = 'none';
-  };
-  function showInternalTransferNotice(message, isError = false) {
-      const modal = document.getElementById('internalTransferNoticeModal');
-      const title = document.getElementById('internalTransferNoticeTitle');
-      const body = document.getElementById('internalTransferNoticeMessage');
-      if (!modal || !title || !body) return;
-      title.textContent = isError ? 'ငွေရွှေ့ခြင်း မအောင်မြင်ပါ' : 'ငွေရွှေ့ခြင်း အကြောင်းကြားချက်';
-      title.className = `font-black ${isError ? 'text-red-700' : 'text-indigo-700'} text-lg mb-3`;
-      body.textContent = String(message || '');
-      modal.style.display = 'flex';
-  }
-
   async function processInternalTransfer() {
       const fromId = document.getElementById('transferFromAcc').value;
       const toId = document.getElementById('transferToAcc').value;
       const selectedCurrency = (document.getElementById('transferCurrency')?.value || '').toUpperCase();
       const amtStr = document.getElementById('transferAmt').value;
       const amt = parseNum(amtStr);
-      const feeStr = document.getElementById('transferFeeAmt')?.value || '';
-      const fee = feeStr.trim() ? parseNum(feeStr) : 0;
 
-      if (!fromId || !toId) return showInternalTransferNotice("လွှဲမည့် အကောင့်များကို ရွေးချယ်ပါ။", true);
-      if (fromId === toId) return showInternalTransferNotice("တူညီသော အကောင့်သို့ လွှဲ၍မရပါ။", true);
-      if (isNaN(amt) || amt <= 0) return showInternalTransferNotice("လွှဲမည့် ပမာဏကို မှန်ကန်စွာ ထည့်ပါ။", true);
-      if (isNaN(fee) || fee < 0) return showInternalTransferNotice("Fee ပမာဏကို မှန်ကန်စွာ ထည့်ပါ။", true);
+      if (!fromId || !toId) return alert("လွှဲမည့် အကောင့်များကို ရွေးချယ်ပါ။");
+      if (fromId === toId) return alert("တူညီသော အကောင့်သို့ လွှဲ၍မရပါ။");
+      if (isNaN(amt) || amt <= 0) return alert("လွှဲမည့် ပမာဏကို မှန်ကန်စွာ ထည့်ပါ။");
 
       let fromAcc = FIREBASE_TREASURY[fromId];
       let toAcc = FIREBASE_TREASURY[toId];
@@ -7794,41 +7402,18 @@ function openAdmin() {
       let toCurrency = toAcc ? toAcc.currency : 'Any';
 
       if (fromAcc && toAcc && fromCurrency !== toCurrency) {
-          return showInternalTransferNotice("ငွေကြေးအမျိုးအစား (Currency) တူညီသော အကောင့်များသာ ရွှေ့ပြောင်းနိုင်ပါသည်။", true);
+          return alert("ငွေကြေးအမျိုးအစား (Currency) တူညီသော အကောင့်များသာ ရွှေ့ပြောင်းနိုင်ပါသည်။");
       }
       if (selectedCurrency && ((fromAcc && String(fromCurrency).toUpperCase() !== selectedCurrency) || (toAcc && String(toCurrency).toUpperCase() !== selectedCurrency))) {
-          return showInternalTransferNotice(`ရွေးထားသော ${selectedCurrency} နှင့် ကိုက်ညီသော Account များကိုသာ ရွေးပါ။`, true);
+          return alert(`ရွေးထားသော ${selectedCurrency} နှင့် ကိုက်ညီသော Account များကိုသာ ရွေးပါ။`);
       }
 
       try {
           // 🌟 Balance ကိုသာ Increment ဖြင့် လုံခြုံစွာ တိုး/လျှော့မည်
           await window.updateBalancesSafely([
-              { id: fromId, change: -(amt + fee) },
+              { id: fromId, change: -amt },
               { id: toId, change: amt }
           ]);
-
-          if (fee > 0) {
-              const expenseId = `EXP_IT_${Date.now()}`;
-              const expenseRecord = {
-                  id: expenseId,
-                  desc: `Internal Transfer Fee - ${fromName} ➔ ${toName}`,
-                  amount: fee,
-                  currency: String(fromCurrency || selectedCurrency || '').toUpperCase(),
-                  ledger: fromId,
-                  date: new Date().toISOString().slice(0, 10),
-                  isInternalTransferFee: true,
-                  transferFromId: fromId,
-                  transferToId: toId,
-                  transferAmount: amt,
-                  transferCurrency: String(fromCurrency || selectedCurrency || '').toUpperCase()
-              };
-              FIREBASE_EXPENSES[expenseId] = expenseRecord;
-              FIREBASE_EXPENSE_ORDER.push(expenseId);
-              await dbRef.update({
-                  [`expenses.${expenseId}`]: expenseRecord,
-                  expenseOrder: firebase.firestore.FieldValue.arrayUnion(expenseId)
-              });
-          }
           
           await logActivity("Internal Transfer", `[${fromName}] မှ [${toName}] သို့ ${amt.toLocaleString()} ${fromCurrency} ရွှေ့ပြောင်းခဲ့သည်။`, '', {
               transferFromId: fromId, transferToId: toId,
@@ -7837,13 +7422,9 @@ function openAdmin() {
           });
           
           document.getElementById('transferAmt').value = '';
-          if (document.getElementById('transferFeeAmt')) document.getElementById('transferFeeAmt').value = '';
           loadTreasuryData();
-          if (typeof renderExpenseList === 'function') renderExpenseList();
-          showInternalTransferNotice(fee > 0
-              ? `ငွေရွှေ့ပြောင်းခြင်း အောင်မြင်ပါသည်။\nFee ${fee.toLocaleString()} ${fromCurrency} ကို Expenses ထဲတွင် မှတ်တမ်းတင်ပြီးပါပြီ။`
-              : "ငွေရွှေ့ပြောင်းခြင်း အောင်မြင်ပါသည်။");
-      } catch (e) { showInternalTransferNotice("ငွေရွှေ့ရာတွင် အခက်အခဲရှိပါသည်။", true); }
+          alert("ငွေရွှေ့ပြောင်းခြင်း အောင်မြင်ပါသည်။");
+      } catch (e) { alert("ငွေရွှေ့ရာတွင် အခက်အခဲရှိပါသည်။"); }
   }
 
   // ==========================================
@@ -8956,7 +8537,7 @@ function openAdmin() {
       let newLedgerOut = outSelect ? outSelect.value : '';
 
       const outTotalNumeric = parseFloat(String(tx.outAmt).replace(/[^\d.]/g, '')) || 0;
-      const inTotalNumeric = getTxInboundBalanceAmount(tx);
+      const inTotalNumeric = parseFloat(String(tx.inAmt).replace(/[^\d.]/g, '')) || 0;
 
       // Exact methodKey ရှိလျှင် မူရင်း receipt တွင်ရွေးထားသော account နှင့် မကိုက်ပါက မသိမ်းနိုင်အောင် guard လုပ်မည်။
       const expectedInbound = (mode === 'Success' || mode === 'Success_FromOwing') ? window.getAutoInboundLedger(tx, String((tx.type || '').split(' ➔ ')[0] || '').trim()) : '';
@@ -9088,17 +8669,6 @@ function openAdmin() {
 
       } catch(e) {
           console.error("Confirm Success Error:", e);
-          // The base Success commit happens before the optional fee commit. If fee posting
-          // fails, remove any partially-posted fee and reverse the base ledger movement.
-          try {
-              if (mode !== 'Owing' && tx?.status === 'Success') {
-                  await window.removeTxFee(true, confirmedTxId).catch(() => {});
-                  const rollbackStatus = mode === 'Success_FromOwing' ? 'Owing' : 'Pending';
-                  await finalizeTxStatus(confirmedTxId, rollbackStatus, 'Fee rollback');
-              }
-          } catch (rollbackError) {
-              console.error('Success fee rollback failed:', rollbackError);
-          }
           alert("လုပ်ဆောင်ရာတွင် အခက်အခဲရှိပါသည်။");
       } finally {
           if (btn) { btn.innerHTML = origText; btn.disabled = false; }
@@ -9236,7 +8806,7 @@ function openAdmin() {
       if (oldStatus === 'Success' && newStatus !== 'Success') {
           try {
               let revertChanges = [];
-              if (tx.ledgerIn) revertChanges.push({ id: tx.ledgerIn, change: -getTxInboundBalanceAmount(tx) });
+              if (tx.ledgerIn) revertChanges.push({ id: tx.ledgerIn, change: -(parseFloat(String(tx.inAmt).replace(/[^\d.]/g, '')) || 0) });
 
               if (Array.isArray(tx.ledgerOutSplit) && tx.ledgerOutSplit.length === 2) {
                   tx.ledgerOutSplit.forEach(s => { if (s.id) revertChanges.push({ id: s.id, change: +(Number(s.amount) || 0) }); });
@@ -9246,11 +8816,6 @@ function openAdmin() {
 
               if (revertChanges.length > 0 && !isAgentRole()) balanceReversalChanges.push(...revertChanges);
           } catch(e) { console.error("Success Revert Error:", e); }
-      }
-
-      // Posted Transaction Fee သည် Status ပြန်လျှော့လျှင်လည်း wallet/expense မှ ပြန်ဖြုတ်ရမည်။
-      if (oldStatus === 'Success' && newStatus !== 'Success' && tx?.fee?.amount) {
-          try { await window.removeTxFee(true, invId); } catch (e) { throw new Error(`Transaction Fee ပြန်ဖြေရှင်း၍မရပါ: ${e.message}`); }
       }
 
      // ✅ 1. မျက်နှာပြင် (UI) ကို ချက်ချင်း အရင် Update လုပ်ပါမည် (Delay မဖြစ်စေရန်)
@@ -9362,13 +8927,9 @@ function openAdmin() {
       if(index === -1) return;
       const tx = allLoadedHistory[index];
       if(tx.type === newType) return;
-      if (tx.status === 'Success' || tx.status === 'Owing') {
-          alert('Success/Owing မှတ်တမ်း၏ Type ကို တိုက်ရိုက်မပြောင်းနိုင်ပါ။ Master Account နှင့် FIFO ကို မကိုက်နိုင်သောကြောင့် Status ကို ပြန်ဖြေရှင်းပြီးမှ ပြင်ပါ။');
-          return;
-      }
 
       try {
-          await getHistoryDocRef(tx).update({ type: newType });
+          await firebase.firestore().collection("exchange_history").doc(invId).update({ type: newType });
           allLoadedHistory[index].type = newType;
           
           const rowEl = document.getElementById(`history-row-${invId}`);
@@ -9397,7 +8958,7 @@ function openAdmin() {
       if(tx.customerName === finalName) return;
 
       try {
-          await getHistoryDocRef(tx).update({ customerName: finalName });
+          await firebase.firestore().collection("exchange_history").doc(invId).update({ customerName: finalName });
           allLoadedHistory[index].customerName = finalName;
           logActivity("Customer Linked", `ID: ${invId} ကို Customer "${finalName}" နှင့် ချိတ်ဆက်ခဲ့သည်။`);
           
@@ -9466,10 +9027,6 @@ function openAdmin() {
       const index = allLoadedHistory.findIndex(x => x.id === invId);
       if(index === -1) return;
       const tx = allLoadedHistory[index];
-      if (tx.status === 'Success' || tx.status === 'Owing') {
-          alert('Success/Owing မှတ်တမ်းကို Amount Swap မလုပ်နိုင်ပါ။ အရင် Master Account balance ကို reverse လုပ်ပြီးမှ ပြင်ရပါမည်။');
-          return;
-      }
 
       const newInAmt = tx.outAmt;
       const newOutAmt = tx.inAmt;
@@ -9486,7 +9043,7 @@ function openAdmin() {
       }
 
       try {
-          await getHistoryDocRef(tx).update({ 
+          await firebase.firestore().collection("exchange_history").doc(invId).update({ 
               inAmt: newInAmt, outAmt: newOutAmt, type: newType
           });
           
@@ -9548,10 +9105,6 @@ function openAdmin() {
       const index = allLoadedHistory.findIndex(x => x.id === invId);
       if(index === -1) return;
       const tx = allLoadedHistory[index];
-      if (tx.status === 'Success' || tx.status === 'Owing') {
-          alert('Success/Owing မှတ်တမ်း၏ Amount ကို လက်ရှိ version တွင် တိုက်ရိုက်မပြင်နိုင်ပါ။ Master Account နှင့် FIFO ကို မကိုက်နိုင်သောကြောင့် အရင် reverse ပြီးမှ ပြင်ပါ။');
-          return;
-      }
       const [inCur, outCur] = getTxCurrencies(tx.type);
       const rateVal = parseRateValue(tx.rate);
 
@@ -9757,15 +9310,20 @@ function openAdmin() {
       }
   };
   
-  async function executeDeleteTxRecord(invId) {
+  window.deleteTxRecord = async function(invId) {
       const role = String(CURRENT_ROLE || '').toLowerCase();
       if(role !== 'main admin' && role !== 'admin') return;
       const tx = allLoadedHistory.find(x => x.id === invId);
+      const status = String(tx?.status || 'Pending');
+      // Success ကို UI မှာ Confirm အဖြစ်ခေါ်သုံးနိုင်သောကြောင့် နှစ်မျိုးလုံးကို အရေးကြီး Status အဖြစ် သတ်မှတ်သည်။
+      const needsDeleteConfirm = status === 'Success' || status === 'Confirm' || status === 'Owing';
+      if (needsDeleteConfirm && !confirm(`Invoice ID: ${invId} (${status}) ကို ဖျက်ရန် သေချာပါသလား?\n(လက်ကျန်ငွေ ပြန်ပြင်ပြီး ဤလုပ်ဆောင်ချက်ကို ပြန်ပြင်၍ မရနိုင်ပါ။)`)) return;
+      
       try {
-          let balanceChanges = [];
           // 🌟 Success ဖြစ်ခဲ့တဲ့ မှတ်တမ်းကို ဖျက်ရင် ပိုက်ဆံအိတ်ထဲက ငွေတွေပါ ပြန်ပြင်ပေးရမယ် (Reverse Balance) 🌟
           if (tx && tx.status === 'Success') {
-              if (tx.ledgerIn) balanceChanges.push({ id: tx.ledgerIn, change: -getTxInboundBalanceAmount(tx) });
+              let balanceChanges = [];
+              if (tx.ledgerIn) balanceChanges.push({ id: tx.ledgerIn, change: -(parseFloat(String(tx.inAmt).replace(/[^\d.]/g, '')) || 0) });
 
               if (Array.isArray(tx.ledgerOutSplit) && tx.ledgerOutSplit.length === 2) {
                   tx.ledgerOutSplit.forEach(s => { if (s.id) balanceChanges.push({ id: s.id, change: +(Number(s.amount) || 0) }); });
@@ -9773,25 +9331,29 @@ function openAdmin() {
                   balanceChanges.push({ id: tx.ledgerOut, change: +(parseFloat(String(tx.outAmt).replace(/[^\d.]/g, '')) || 0) });
               }
               
+              if (balanceChanges.length > 0) {
+                  await window.updateBalancesSafely(balanceChanges);
+                  if (typeof loadTreasuryData === 'function') loadTreasuryData();
+              }
           }
           // 🌟 "ကြိုလွဲပြီး (Owing)" ဖြစ်နေတဲ့ မှတ်တမ်းကို ဖျက်ရင် အရင်နှုတ်ထားတဲ့ ငွေထုတ်ပေးမှုကိုပဲ ပြန်ဖြည့်ပေးရမယ် (In ကို လုံးဝ မမှတ်ရသေးလို့) 🌟
           else if (tx && tx.status === 'Owing') {
+              let balanceChanges = [];
               if (Array.isArray(tx.ledgerOutSplit) && tx.ledgerOutSplit.length === 2) {
                   tx.ledgerOutSplit.forEach(s => { if (s.id) balanceChanges.push({ id: s.id, change: +(Number(s.amount) || 0) }); });
               } else if (tx.ledgerOut) {
                   balanceChanges.push({ id: tx.ledgerOut, change: +(parseFloat(String(tx.outAmt).replace(/[^\d.]/g, '')) || 0) });
               }
 
+              if (balanceChanges.length > 0) {
+                  await window.updateBalancesSafely(balanceChanges);
+                  if (typeof loadTreasuryData === 'function') loadTreasuryData();
+              }
           }
 
-          // Main balance reversal + linked Fee refund + Expense cleanup + history delete ကို transaction တစ်ခုတည်းဖြင့်လုပ်မည်။
-          await deleteTransactionAtomically(tx || { id: invId }, balanceChanges);
-          balanceChanges.forEach(change => { const account = window.getLedgerAccount(change.id); if (account) account.balance = (Number(account.balance) || 0) + Number(change.change || 0); });
-          if (tx?.fee?.ledger) { const account = window.getLedgerAccount(tx.fee.ledger); if (account) account.balance = (Number(account.balance) || 0) + Number(tx.fee.amount || 0); }
-          if (typeof loadTreasuryData === 'function') loadTreasuryData();
+          await getHistoryDocRef(tx || { id: invId }).delete();
           
           logActivity("Delete Record", `ID: ${invId} မှတ်တမ်းအား ဖျက်ပစ်ခဲ့သည်။`);
-          locallyDeletedHistoryIds.add(String(invId));
           const index = allLoadedHistory.findIndex(x => x.id === invId);
           if(index !== -1) { allLoadedHistory.splice(index, 1); }
           
@@ -9809,39 +9371,6 @@ function openAdmin() {
       }
   }
 
-  let pendingDeleteTxId = null;
-  window.closeDeleteTxConfirm = function() {
-      pendingDeleteTxId = null;
-      const modal = document.getElementById('deleteTxConfirmModal');
-      if (modal) modal.style.display = 'none';
-  };
-  window.deleteTxRecord = function(invId) {
-      const role = String(CURRENT_ROLE || '').toLowerCase();
-      if (role !== 'main admin' && role !== 'admin') return;
-      const tx = allLoadedHistory.find(x => x.id === invId);
-      if (!tx) return;
-      pendingDeleteTxId = String(invId);
-      const idEl = document.getElementById('deleteTxConfirmId');
-      const statusEl = document.getElementById('deleteTxConfirmStatus');
-      if (idEl) idEl.textContent = String(invId);
-      if (statusEl) statusEl.textContent = String(tx.status || 'Pending');
-      const modal = document.getElementById('deleteTxConfirmModal');
-      if (modal) modal.style.display = 'flex';
-  };
-  window.approveDeleteTxRecord = async function() {
-      const invId = pendingDeleteTxId;
-      if (!invId) return;
-      const modal = document.getElementById('deleteTxConfirmModal');
-      const approveBtn = modal?.querySelector('button[onclick="window.approveDeleteTxRecord()"]');
-      if (approveBtn) { approveBtn.disabled = true; approveBtn.textContent = 'ဖျက်နေပါသည်...'; }
-      pendingDeleteTxId = null;
-      if (modal) modal.style.display = 'none';
-      try {
-          await executeDeleteTxRecord(invId);
-      } finally {
-          if (approveBtn) { approveBtn.disabled = false; approveBtn.textContent = 'ဖျက်မည်'; }
-      }
-  };
   // 🌟 SAVE တစ်ခါလုပ်တိုင်း QR ပုံကို wsrv.nl ကနေ အသစ်ပြန်ဆွဲနေရခြင်းကြောင့် နှေးနေတာကို ဖြေရှင်းရန်
   // (URL ထဲမှာ ပမာဏ ပါဝင်ပြီးသားဖြစ်၍ URL တူရင် ပုံလည်းတူသည် — Cache လုပ်ထားလို့ရသည်)
   window.__qrProxyCache = window.__qrProxyCache || {};
@@ -9914,23 +9443,9 @@ function openAdmin() {
 
           applyLangToClone(clone, lang, invId);
 
-          // Reprint must explicitly identify which amount the customer pays and receives.
-          // The source form labels are generic currency labels, so replace only the clone labels.
-          const reprintRouteMeta = getReceiptRouteMeta(sourceId);
-          const reprintLabels = clone.querySelectorAll('.label');
-          if (reprintLabels[0]) {
-              const span = reprintLabels[0].querySelector('span');
-              if (span) span.textContent = reprintRouteMeta.fromLabel;
-          }
-          if (reprintLabels[1]) {
-              const span = reprintLabels[1].querySelector('span');
-              if (span) span.textContent = reprintRouteMeta.toLabel;
-          }
-
           const inputs = clone.querySelectorAll('input.amt-input');
-          const reprintPayableIn = tx.payableInAmt || tx.inAmt;
           if (inputs.length >= 2) {
-              [reprintPayableIn, tx.outAmt].forEach((val, i) => {
+              [tx.inAmt, tx.outAmt].forEach((val, i) => {
                   const inputId = String(inputs[i].id || '').toLowerCase();
                   const voucherCurrencyLabel = inputId.includes('mmk') ? 'ကျပ်ငွေ' : (inputId.includes('thb') ? 'ဘတ်ငွေ' : (inputId.includes('vnd') ? 'ဒေါင်ငွေ' : ''));
                   const div = document.createElement('div');
@@ -9943,26 +9458,6 @@ function openAdmin() {
                   div.textContent = voucherCurrencyLabel ? `${cleanVoucherAmount || '0'} ${voucherCurrencyLabel}` : val;
                   inputs[i].replaceWith(div);
               });
-          }
-
-          const reprintBaseNum = parseFloat(String(tx.inAmt || '').replace(/[^\d.]/g, '')) || 0;
-          const reprintPayableNum = parseFloat(String(reprintPayableIn || '').replace(/[^\d.]/g, '')) || 0;
-          const originalManualFeeAmount = Number(tx.manualFee?.amount) > 0 ? Number(tx.manualFee.amount) : Math.max(0, reprintPayableNum - reprintBaseNum);
-          const reprintFeeDiff = originalManualFeeAmount;
-          const reprintFeeCurrency = tx.manualFee?.currency || (String(reprintPayableIn || '').match(/\b(THB|MMK|VND)\b/i) || [])[1] || '';
-          if (reprintFeeDiff > 0 && reprintFeeCurrency) {
-              const reprintFeeNote = document.createElement('div');
-              reprintFeeNote.style.margin = '12px auto 0';
-              reprintFeeNote.style.padding = '10px 12px';
-              reprintFeeNote.style.border = '1px solid #fcd34d';
-              reprintFeeNote.style.borderRadius = '10px';
-              reprintFeeNote.style.background = '#fffbeb';
-              reprintFeeNote.style.fontSize = '16px';
-              reprintFeeNote.style.fontWeight = '800';
-              reprintFeeNote.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;"><span>မူရင်းလဲလှယ်ငွေ</span><b>${receiptAmountText(reprintBaseNum, reprintRouteMeta.fromCurrency)}</b></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:5px;color:#b45309;"><span>ဝန်ဆောင်ခ</span><b>${receiptAmountText(reprintFeeDiff, reprintFeeCurrency)}</b></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:7px;padding-top:7px;border-top:1px dashed #f59e0b;color:#047857;font-size:19px;"><span>${reprintRouteMeta.fromLabel}</span><b>${receiptAmountText(reprintBaseNum + reprintFeeDiff, reprintRouteMeta.fromCurrency)}</b></div>`;
-              const firstCenter = clone.querySelector('.text-center');
-              if (firstCenter) firstCenter.parentNode.insertBefore(reprintFeeNote, firstCenter);
-              else clone.appendChild(reprintFeeNote);
           }
 
           const rateP = clone.querySelector('.rate-note');
@@ -10033,7 +9528,7 @@ function openAdmin() {
                           const file = typeof foundQr === 'string' ? foundQr : (foundQr.file || foundQr.url || foundQr.image || '');
                       
                       // 🌟 PromptPay / TrueMoney များကို Reprint တွင် အလုပ်လုပ်စေရန် ပြင်ဆင်ချက်
-                          let amtStr = tx.outAmt.includes('THB') ? tx.outAmt : (String(reprintPayableIn).includes('THB') ? reprintPayableIn : '0');
+                      let amtStr = tx.outAmt.includes('THB') ? tx.outAmt : (tx.inAmt.includes('THB') ? tx.inAmt : '0');
                       let amt = parseFloat(amtStr.replace(/,/g, '').replace(/[^\d.]/g, '')) || 0;
                       
                       let finalImgUrl = '';
@@ -10296,7 +9791,7 @@ function openAdmin() {
           const isDark = document.documentElement.classList.contains('dark');
           if (isDark) document.documentElement.classList.remove('dark');
 
-          const canvas = await captureReceiptCanvasSafely(clone);
+          const canvas = await html2canvas(clone,{ backgroundColor:'#ffffff', scale: 2, useCORS:true, logging:false, imageTimeout: 3000 });
           
           // 🌟 ပုံထုတ်ပြီးတာနဲ့ Dark Mode ကို ချက်ချင်းပြန်ဖွင့်မည်
           if (isDark) document.documentElement.classList.add('dark');
@@ -10644,19 +10139,7 @@ function openAdmin() {
         let typeHtml = `<span class="font-bold text-blue-700 text-xs">${d.type}</span>`;
         let statusHtml = `<span class="border rounded px-2 py-1 text-xs font-bold bg-white ${statusColor}">${status}</span>`;
         let feeBadgeHtml = d.fee && Number(d.fee.amount) > 0 ? `<span class="history-fee-badge">💳 ${Number(d.fee.amount).toLocaleString()} ${smartEscapeHtml(d.fee.currency || '')} · ${smartEscapeHtml(d.fee.mode === 'add_on_top' ? 'အပို' : d.fee.mode === 'business_paid' ? 'ကိုယ်တိုင်ခံ' : 'အတွင်းဖြတ်')}</span>` : '';
-        const historyBaseInNum = parseFloat(String(d.inAmt || '').replace(/[^\d.]/g, '')) || 0;
-        const historyBaseCurrency = (String(d.inAmt || '').match(/\b(THB|MMK|VND)\b/i) || [])[1] || '';
-        const derivedAddOnFee = d.fee && d.fee.mode === 'add_on_top' && Number(d.fee.amount) > 0 && String(d.fee.currency || '').toUpperCase() === historyBaseCurrency.toUpperCase()
-            ? `${(historyBaseInNum + Number(d.fee.amount)).toLocaleString('en-US')} ${historyBaseCurrency}`
-            : d.inAmt;
-        const historyPayableIn = d.payableInAmt || derivedAddOnFee;
-        const historyPayableInNum = parseFloat(String(historyPayableIn || '').replace(/[^\d.]/g, '')) || 0;
-        const historyFeeDiff = historyPayableInNum - historyBaseInNum;
-        const historyFeeCurrency = (String(historyPayableIn).match(/\b(THB|MMK|VND)\b/i) || [])[1] || '';
-        const manualCustomerFeeHtml = historyFeeDiff > 0 ? `<span class="history-fee-badge">💳 inc. ${historyFeeDiff.toLocaleString()} ${historyFeeCurrency} · Cs မှပေး</span>` : '';
-        // Manual Fee နှင့် Transaction Fee သည် Fee နှစ်မျိုးဖြစ်သောကြောင့် တစ်ခုက တစ်ခုကို မဖုံးစေရ။
-        const historyFeeNoteHtml = [manualCustomerFeeHtml, feeBadgeHtml].filter(Boolean).join('');
-        let amountHtml = `<div><span class="text-xs text-green-700 font-bold">${historyPayableIn} ➔ ${d.outAmt}</span>${historyFeeNoteHtml}</div>`;
+        let amountHtml = `<div><span class="text-xs text-green-700 font-bold">${d.inAmt} ➔ ${d.outAmt}</span>${feeBadgeHtml}</div>`;
         
         let slipArr = d.slipUrls || [];
         if (d.slipUrl && slipArr.length === 0) slipArr = [d.slipUrl]; 
@@ -10683,11 +10166,11 @@ function openAdmin() {
 
           amountHtml = `
             <div>
-                <span class="history-amount-main">${historyPayableIn} ➔ ${d.outAmt}</span>
+                <span class="history-amount-main">${d.inAmt} ➔ ${d.outAmt}</span>
                 <div class="history-amount-actions">
                     ${editBtn.replace('class="border border-gray-300 bg-gray-100 hover:bg-gray-200 text-green-700 px-1 py-0.5 rounded text-[10px] shadow-sm active:translate-y-[1px]"','class="history-amount-edit"')}
                     <button onclick="window.swapTxAmounts('${d.id}')" class="history-amount-swap" title="ပမာဏရှေ့နောက်လှည့်မည်">⇄</button>
-                    ${historyFeeNoteHtml}
+                    ${feeBadgeHtml}
                 </div>
             </div>
           `;
@@ -10824,8 +10307,7 @@ function startHistoryRealtimeListener() {
   if (!historyCollection || typeof historyCollection.onSnapshot !== 'function') return;
   if (typeof historyRealtimeUnsub === 'function') historyRealtimeUnsub();
   historyRealtimeUnsub = historyCollection.orderBy('timestamp', 'desc').limit(HISTORY_PAGE_SIZE).onSnapshot((snap) => {
-    let incoming = snap.docs.map(doc => doc.data())
-      .filter(tx => !locallyDeletedHistoryIds.has(String(tx.id)));
+    let incoming = snap.docs.map(doc => doc.data());
     if (isAgent) {
       const email = currentAgentOwnerEmail();
       incoming = incoming.filter(tx => String(tx.agentEmail || tx.actorEmail || '').toLowerCase() === email);
@@ -10834,9 +10316,7 @@ function startHistoryRealtimeListener() {
     // ရှိပြီးသား older records များကို wholesale replace မလုပ်ဘဲ ID အလိုက် merge လုပ်မည်။
     // ပထမဆုံး load မပြီးသေးသောအချိန်တွင်သာ incoming page ဖြင့် initialize လုပ်မည်။
     if (Array.isArray(allLoadedHistory) && allLoadedHistory.length > HISTORY_PAGE_SIZE) {
-      const merged = new Map(allLoadedHistory
-        .filter(item => !locallyDeletedHistoryIds.has(String(item.id)))
-        .map(item => [item.id, item]));
+      const merged = new Map(allLoadedHistory.map(item => [item.id, item]));
       incoming.forEach(item => merged.set(item.id, { ...(merged.get(item.id) || {}), ...item }));
       allLoadedHistory = Array.from(merged.values()).sort((a, b) => smartTimestampMs(b.timestamp) - smartTimestampMs(a.timestamp));
     } else {
@@ -10882,8 +10362,7 @@ async function loadHistory() {
     const snap = await firestoreWithTimeout(query.get());
     if (requestSeq !== historyRequestSeq) return;
 
-    allLoadedHistory = snap.docs.map(doc => doc.data())
-      .filter(tx => !locallyDeletedHistoryIds.has(String(tx.id)));
+    allLoadedHistory = snap.docs.map(doc => doc.data());
     // Admin/Staff Main History တွင် Agent မှတ်တမ်းများကို မပေါင်းတော့ပါ။
     // Agent ကလည်း ၎င်း၏ agent_history ကိုသာ loadHistory() အပေါ်တွင် ဖတ်မည်။
     if (String(CURRENT_ROLE || '').toLowerCase() === 'agent') {
@@ -10948,8 +10427,7 @@ async function loadHistory() {
           else lastVisibleDoc = snap.docs[snap.docs.length - 1];
           
           snap.forEach(doc => {
-              const item = doc.data();
-              if (!locallyDeletedHistoryIds.has(String(item.id))) allLoadedHistory.push(item);
+              allLoadedHistory.push(doc.data());
           });
           
           searchHistoryLocally(); 
@@ -11961,11 +11439,6 @@ async function loadHistory() {
       };
       const inInput = inputs.find(el => !String(el.id || '').toLowerCase().includes('out'));
       const outInput = inputs.find(el => String(el.id || '').toLowerCase().includes('out'));
-      const routeMeta = getReceiptRouteMeta(sectionId);
-      const manualFee = getManualReceiptFee(sectionId);
-      const payableInAmt = manualFee.enabled
-          ? receiptAmountText(receiptNumber(inInput?.value) + manualFee.amount, routeMeta.fromCurrency)
-          : formatAmount(inInput);
       const methodMeta = getCurrentPaymentMethodForSystemSave();
       const customerId = document.getElementById('mainCustomerSelect')?.value || '';
       const customer = customerId && FIREBASE_CUSTOMERS ? FIREBASE_CUSTOMERS[customerId] : null;
@@ -11979,8 +11452,6 @@ async function loadHistory() {
           type: sectionId === 'box-thb2mmk' ? 'THB ➔ MMK' : sectionId === 'box-mmk2thb' ? 'MMK ➔ THB' : sectionId === 'box-vnd2mmk' ? 'VND ➔ MMK' : 'MMK ➔ VND',
           rate: formatSectionRate(sectionId),
           inAmt: formatAmount(inInput),
-          payableInAmt,
-          manualFee: manualFee.enabled ? { amount: manualFee.amount, currency: manualFee.currency, mode: 'add_on_top', source: 'receipt' } : null,
           outAmt: formatAmount(outInput),
           method: methodMeta.method,
           methodType: methodMeta.methodType || null,
@@ -12022,95 +11493,6 @@ async function loadHistory() {
       return record;
   }
 
-  // Invoice display-only route/fee helpers. Existing base amount fields remain unchanged.
-  const RECEIPT_ROUTE_META = {
-      'box-thb2mmk': { title:'ထိုင်းဘတ် → မြန်မာကျပ်', fromCurrency:'THB', toCurrency:'MMK', fromLabel:'ပေးချေရမည့် ထိုင်းဘတ်ငွေ', toLabel:'လက်ခံရရှိမည့် မြန်မာကျပ်ငွေ', baseInput:'thbIn', resultInput:'mmkOut' },
-      'box-mmk2thb': { title:'မြန်မာကျပ် → ထိုင်းဘတ်', fromCurrency:'MMK', toCurrency:'THB', fromLabel:'ပေးချေရမည့် မြန်မာကျပ်ငွေ', toLabel:'လက်ခံရရှိမည့် ထိုင်းဘတ်ငွေ', baseInput:'mmkIn', resultInput:'thbOut' },
-      'box-vnd2mmk': { title:'ဗီယက်နမ်ဒေါင် → မြန်မာကျပ်', fromCurrency:'VND', toCurrency:'MMK', fromLabel:'ပေးချေရမည့် ဗီယက်နမ်ဒေါင်ငွေ', toLabel:'လက်ခံရရှိမည့် မြန်မာကျပ်ငွေ', baseInput:'vndIn', resultInput:'mmkOut2' },
-      'box-mmk2vnd': { title:'မြန်မာကျပ် → ဗီယက်နမ်ဒေါင်', fromCurrency:'MMK', toCurrency:'VND', fromLabel:'ပေးချေရမည့် မြန်မာကျပ်ငွေ', toLabel:'လက်ခံရရှိမည့် ဗီယက်နမ်ဒေါင်ငွေ', baseInput:'mmkIn2', resultInput:'vndOut' }
-  };
-  function getReceiptRouteMeta(sectionId) { return RECEIPT_ROUTE_META[sectionId] || RECEIPT_ROUTE_META['box-thb2mmk']; }
-  function receiptNumber(value) { const n = Number(String(value ?? '').replace(/,/g,'').replace(/[^\d.+-]/g,'')); return Number.isFinite(n) ? n : 0; }
-  function receiptAmountText(value, currency) { return `${Number(value || 0).toLocaleString('en-US',{maximumFractionDigits:6})} ${currency}`; }
-  function getActiveReceiptSectionId() {
-      if (window.__ACTIVE_RECEIPT_SECTION_ID && RECEIPT_ROUTE_META[window.__ACTIVE_RECEIPT_SECTION_ID]) return window.__ACTIVE_RECEIPT_SECTION_ID;
-      for (const [id, meta] of Object.entries(RECEIPT_ROUTE_META)) {
-          if (String(document.getElementById(meta.baseInput)?.value || '').trim()) return id;
-      }
-      return 'box-thb2mmk';
-  }
-  function syncReceiptFeeCurrency(sectionId) {
-      const meta = getReceiptRouteMeta(sectionId);
-      const select = document.getElementById('receiptFeeCurrency');
-      if (select) select.value = meta.fromCurrency;
-      return meta.fromCurrency;
-  }
-  function getManualReceiptFee(sectionId = getActiveReceiptSectionId()) {
-      const enabled = !!document.getElementById('receiptFeeEnabled')?.checked;
-      const amount = enabled ? receiptNumber(document.getElementById('receiptFeeAmount')?.value) : 0;
-      const currency = String(document.getElementById('receiptFeeCurrency')?.value || syncReceiptFeeCurrency(sectionId)).toUpperCase();
-      const route = getReceiptRouteMeta(sectionId);
-      const hasAmount = enabled && amount > 0;
-      return { enabled: hasAmount && currency === route.fromCurrency, amount: hasAmount ? amount : 0, currency, currencyMatchesRoute: currency === route.fromCurrency };
-  }
-  function getPromptPayReceiptAmount(baseAmount) {
-      const feeEnabled = !!document.getElementById('receiptFeeEnabled')?.checked;
-      const feeAmount = feeEnabled ? receiptNumber(document.getElementById('receiptFeeAmount')?.value) : 0;
-      const feeCurrency = String(document.getElementById('receiptFeeCurrency')?.value || '').toUpperCase();
-      let routeId = window.__ACTIVE_RECEIPT_SECTION_ID || '';
-      if (!routeId) routeId = String(document.getElementById('thbIn')?.value || '').trim() ? 'box-thb2mmk' : (String(document.getElementById('thbOut')?.value || '').trim() ? 'box-mmk2thb' : '');
-      const routeIsThbPayable = routeId === 'box-thb2mmk';
-      return feeEnabled && feeAmount > 0 && feeCurrency === 'THB' && routeIsThbPayable ? receiptNumber(baseAmount) + feeAmount : receiptNumber(baseAmount);
-  }
-  window.updateManualReceiptFeePreview = function(sectionId = getActiveReceiptSectionId()) {
-      const meta = getReceiptRouteMeta(sectionId);
-      const enabled = document.getElementById('receiptFeeEnabled');
-      const amountEl = document.getElementById('receiptFeeAmount');
-      const currencyEl = document.getElementById('receiptFeeCurrency');
-      const summary = document.getElementById('receiptFeeSummary');
-      if (!enabled || !amountEl || !currencyEl || !summary) return;
-      amountEl.disabled = !enabled.checked;
-      currencyEl.disabled = !enabled.checked;
-      const base = receiptNumber(document.getElementById(meta.baseInput)?.value);
-      const fee = getManualReceiptFee(sectionId);
-      if (fee.amount > 0 && !fee.currencyMatchesRoute) {
-          summary.innerHTML = `<span class="text-amber-700">${fee.currency} Fee သည် ${meta.title} အတွက် မပေါင်းပါ။ ဒီ Route အတွက် ${meta.fromCurrency} ကို ရွေးပါ။</span>`;
-          return;
-      }
-      const total = base + fee.amount;
-      if (!fee.enabled) {
-          summary.textContent = `မူရင်းပေးချေရမည့်ငွေ: ${receiptAmountText(base, meta.fromCurrency)} · Fee မထည့်ထားပါ။`;
-          return;
-      }
-      summary.innerHTML = `မူရင်း: <b>${receiptAmountText(base, meta.fromCurrency)}</b> · ဝန်ဆောင်ခ: <b class="text-amber-700">${receiptAmountText(fee.amount, fee.currency)}</b> · စုစုပေါင်း: <b class="text-emerald-700">${receiptAmountText(total, meta.fromCurrency)}</b>`;
-  };
-
-  // Receipt export သီးသန့် helper — QR/data ကိုပြန်မထုတ်ဘဲ လက်ရှိ image များ load ပြီးမှ
-  // high-resolution capture လုပ်သည်။ Device memory မလုံလောက်ပါက scale 2 သို့ safe fallback ပြန်သည်။
-  async function captureReceiptCanvasSafely(target) {
-      // Image load ကို စောင့်သော်လည်း မပြီးသေးတာတစ်ခုကြောင့် Receipt export ကို မတားပါ။
-      const images = Array.from(target.querySelectorAll('img'));
-      await Promise.all(images.map(img => new Promise(resolve => {
-          if (img.complete) return resolve();
-          const done = () => resolve();
-          img.addEventListener('load', done, { once: true });
-          img.addEventListener('error', done, { once: true });
-          setTimeout(done, 800);
-      })));
-      try {
-          return await html2canvas(target, {
-              backgroundColor: '#ffffff', scale: 2, useCORS: true,
-              logging: false, imageTimeout: 3000
-          });
-      } catch (captureError) {
-          console.warn('Receipt export scale 2 failed; using safe scale 1.5 fallback.', captureError);
-          return await html2canvas(target, {
-              backgroundColor: '#ffffff', scale: 1.5, useCORS: true,
-              logging: false, imageTimeout: 1500
-          });
-      }
-  }
-
   async function saveSection(sectionId, filenameBase, fmt, action = 'download', btnElement = null) {
     let origText = '';
     if (btnElement) {
@@ -12146,10 +11528,6 @@ async function loadHistory() {
         const receiptNotiIncluded = !!document.getElementById('includeReceiptNoti')?.checked;
         const receiptNotiTextForHistory = String(FIREBASE_RECEIPT_TEXTS[lang]?.noti || '').trim();
         fmt = (fmt === 'jpg') ? 'jpg' : 'png';
-        window.__ACTIVE_RECEIPT_SECTION_ID = sectionId;
-        updateManualReceiptFeePreview(sectionId);
-        const routeMeta = getReceiptRouteMeta(sectionId);
-        const manualFee = getManualReceiptFee(sectionId);
         const original=document.getElementById(sectionId); 
         const clone=original.cloneNode(true);
         clone.querySelectorAll('.main-admin-balance-only').forEach(el => el.remove());
@@ -12169,21 +11547,6 @@ async function loadHistory() {
         applyLangToClone(clone, lang, invId);
         
         let inValueStr = '', outValueStr = '';
-        const routeHeading = clone.querySelector('h2');
-        if (routeHeading) {
-            routeHeading.textContent = routeMeta.title;
-            routeHeading.style.textAlign = 'center';
-            routeHeading.style.width = '100%';
-        }
-        const clonedAmountLabels = clone.querySelectorAll('.label');
-        if (clonedAmountLabels[0]) {
-            const labelSpan = clonedAmountLabels[0].querySelector('span');
-            if (labelSpan) labelSpan.textContent = routeMeta.fromLabel;
-        }
-        if (clonedAmountLabels[1]) {
-            const labelSpan = clonedAmountLabels[1].querySelector('span');
-            if (labelSpan) labelSpan.textContent = routeMeta.toLabel;
-        }
         clone.querySelectorAll('input').forEach(el=>{
           if(!el.classList.contains('amt-input')) return;
           
@@ -12197,14 +11560,10 @@ async function loadHistory() {
           else if(el.id.toLowerCase().includes('vnd')) val += ' VND';
 
           let displayVal = val;
-          const isPayableBaseField = !isTarget && el.id === routeMeta.baseInput && manualFee.enabled;
-          const payableDisplayNumber = isPayableBaseField ? receiptNumber(el.value) + manualFee.amount : receiptNumber(el.value);
           if (lang === 'orig') {
-            if (el.id.toLowerCase().includes('mmk')) displayVal = `${payableDisplayNumber.toLocaleString('en-US')} ကျပ်ငွေ`;
-            else if (el.id.toLowerCase().includes('thb')) displayVal = `${payableDisplayNumber.toLocaleString('en-US')} ဘတ်ငွေ`;
-            else if (el.id.toLowerCase().includes('vnd')) displayVal = `${payableDisplayNumber.toLocaleString('en-US')} ဒေါင်ငွေ`;
-          } else if (isPayableBaseField) {
-            displayVal = `${payableDisplayNumber.toLocaleString('en-US')} ${routeMeta.fromCurrency}`;
+            if (el.id.toLowerCase().includes('mmk')) displayVal = `${(el.value || '').trim() || '0'} ကျပ်ငွေ`;
+            else if (el.id.toLowerCase().includes('thb')) displayVal = `${(el.value || '').trim() || '0'} ဘတ်ငွေ`;
+            else if (el.id.toLowerCase().includes('vnd')) displayVal = `${(el.value || '').trim() || '0'} ဒေါင်ငွေ`;
           }
           const div=document.createElement('div');
           div.className=el.className || ''; div.style.whiteSpace='nowrap'; div.style.overflow='hidden'; div.style.textOverflow='ellipsis'; div.style.display='flex'; div.style.alignItems='center'; div.style.lineHeight='1.2'; div.style.minHeight='56px'; div.style.height='56px'; div.style.boxSizing='border-box'; div.style.padding='6px 10px'; div.style.minWidth='0';
@@ -12215,25 +11574,6 @@ async function loadHistory() {
           if (!isTarget) inValueStr = val; else outValueStr = val;
           el.replaceWith(div);
         });
-
-        if (manualFee.enabled) {
-            const baseAmount = receiptNumber(document.getElementById(routeMeta.baseInput)?.value);
-            const feeAmount = manualFee.currency === routeMeta.fromCurrency ? manualFee.amount : 0;
-            const totalPayable = baseAmount + feeAmount;
-            const feeBlock = document.createElement('div');
-            feeBlock.style.margin = '12px auto 0';
-            feeBlock.style.padding = '10px 12px';
-            feeBlock.style.border = '1px solid #fcd34d';
-            feeBlock.style.borderRadius = '10px';
-            feeBlock.style.background = '#fffbeb';
-            feeBlock.style.fontSize = '16px';
-            feeBlock.style.fontWeight = '800';
-            feeBlock.style.textAlign = 'left';
-            feeBlock.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;"><span>မူရင်းလဲလှယ်ငွေ</span><b>${receiptAmountText(baseAmount, routeMeta.fromCurrency)}</b></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:5px;color:#b45309;"><span>ဝန်ဆောင်ခ</span><b>${receiptAmountText(manualFee.amount, manualFee.currency)}</b></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:7px;padding-top:7px;border-top:1px dashed #f59e0b;color:#047857;font-size:19px;"><span>${routeMeta.fromLabel}</span><b>${receiptAmountText(totalPayable, routeMeta.fromCurrency)}</b></div>`;
-            const firstCenter = clone.querySelector('.text-center');
-            if (firstCenter) firstCenter.parentNode.insertBefore(feeBlock, firstCenter);
-            else clone.appendChild(feeBlock);
-        }
         
         clone.style.boxShadow='none'; clone.style.border='1px solid #e5e7eb'; clone.style.background='#fff';
         const mode = document.querySelector('input[name="saveMode"]:checked')?.value || 'none';
@@ -12321,11 +11661,8 @@ async function loadHistory() {
         }
         
         // 🌟 Customer အတွက် "လွှဲရမည့် ငွေပမာဏ" (Round-up) မှတ်ချက်ကို အကောင့်နာမည်/QR အောက်တွင် ပြသပေးမည် 🌟
-        // Fee ပါလျှင် Customer ပေးရမည့် Total ကိုပြမည်၊ Ledger/History ၏ မူရင်း amount များကို မပြောင်းပါ။
-        const baseRoundNoteText = computeRoundedTransferNote(sectionId, inValueStr);
-        const roundNoteText = baseRoundNoteText && manualFee.enabled
-            ? receiptAmountText(receiptNumber(document.getElementById(routeMeta.baseInput)?.value) + manualFee.amount, routeMeta.fromCurrency)
-            : baseRoundNoteText;
+        // (Ledger/မှတ်တမ်းမှာမူ inValueStr ၏ မူရင်း အတိအကျ ဂဏန်းကိုသာ ဆက်လက်အသုံးပြုမည်)
+        const roundNoteText = computeRoundedTransferNote(sectionId, inValueStr);
         if (roundNoteText) {
             const roundDiv = document.createElement('div');
             roundDiv.style.textAlign = 'center';
@@ -12504,7 +11841,7 @@ async function loadHistory() {
           const isDark = document.documentElement.classList.contains('dark');
           if (isDark) document.documentElement.classList.remove('dark');
 
-          const canvas = await captureReceiptCanvasSafely(clone);
+          const canvas = await html2canvas(clone,{ backgroundColor:'#ffffff', scale: 2, useCORS:true, logging:false, imageTimeout: 3000 });
           
           // 🌟 ပုံထုတ်ပြီးတာနဲ့ Dark Mode ကို ချက်ချင်းပြန်ဖွင့်မည်
           if (isDark) document.documentElement.classList.add('dark');
@@ -12528,13 +11865,8 @@ async function loadHistory() {
           else if(sectionId==='box-mmk2vnd') recType = "MMK ➔ VND";
           
           const currentDeviceId = CURRENT_DEVICE_ID || "Unknown";
-          const payableInAmt = manualFee.enabled
-              ? receiptAmountText(receiptNumber(document.getElementById(routeMeta.baseInput)?.value) + manualFee.amount, routeMeta.fromCurrency)
-              : inValueStr;
           const historyRecord = { 
-              id: invId, type: recType, rate: savedRate, inAmt: inValueStr, payableInAmt,
-              manualFee: manualFee.enabled ? { amount: manualFee.amount, currency: manualFee.currency, mode: 'add_on_top' } : null,
-              outAmt: outValueStr,
+              id: invId, type: recType, rate: savedRate, inAmt: inValueStr, outAmt: outValueStr, 
               method: paymentMethodName, methodType: methodMeta.methodType || null, methodKey: methodMeta.methodKey || null,
               profit: 0, status: 'Pending', timestamp: new Date().toISOString(), 
               tz: ADMIN_TIMEZONE, deviceId: currentDeviceId, customerName: savedCustomerName,
@@ -12647,7 +11979,7 @@ ID: <code>${invId}</code>
                   if (btnElement) btnElement.innerHTML = '✅ Saved!'; 
               } 
               catch(e) { showImagePopup(); }
-          }, mimeType, fmt === 'jpg' ? 0.96 : undefined);
+          }, mimeType, 0.92);
           
       } catch (err) { 
           console.error("Save/Share Error: ", err); 
@@ -14045,7 +13377,7 @@ if (!document.getElementById('slipUploadSpinnerStyle')) {
           const totalProfit = profitMetrics.totalProfit;
           const thbProfit = profitMetrics.periodProfitThb;
           const thbProfitInBaht = profitMetrics.periodProfitThbInBaht;
-          profitText = (totalProfit >= 0 ? "+ " : "") + totalProfit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " THB";
+          profitText = (totalProfit >= 0 ? "+ " : "") + formatMmk(totalProfit) + " MMK";
           profitThbBahtText = (thbProfitInBaht >= 0 ? "+ " : "") + thbProfitInBaht.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " THB";
           // Report balance section က Dashboard ရဲ့ နောက်ဆုံး Est Rate ကို ဆက်အသုံးပြုနိုင်ရန်
           if (profitMetrics.estimatedThbRate > 0) window.GLOBAL_EST_RATE_THB = profitMetrics.estimatedThbRate;
